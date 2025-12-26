@@ -8,7 +8,7 @@ import dev.nextftc.ftc.NextFTCOpMode
 import dev.nextftc.ftc.components.BulkReadComponent
 import org.firstinspires.ftc.teamcode.pedroPathing.Constants
 
-@TeleOp(name = "NextFTC TeleOp Program Kotlin")
+@TeleOp(name = "TeleOp Program")
 class TeleOpProgram : NextFTCOpMode() {
     init {
         addComponents(

@@ -16,10 +16,10 @@ public class Constants {
     public static FollowerConstants followerConstants = new FollowerConstants()
             .mass(12.4/2.205)
             .forwardZeroPowerAcceleration(-47.73616775111556)
-            .lateralZeroPowerAcceleration(-62.82265819441674)
-            .useSecondaryTranslationalPIDF(true)
-            .useSecondaryHeadingPIDF(true)
-            .useSecondaryDrivePIDF(true);
+            .lateralZeroPowerAcceleration(-62.82265819441674);
+            //.useSecondaryTranslationalPIDF(true)
+            //.useSecondaryHeadingPIDF(true)
+            //.useSecondaryDrivePIDF(true);
 
     public static PathConstraints pathConstraints = new PathConstraints(0.99, 100, 1, 1);
 
