@@ -52,7 +52,13 @@ class CVTurn : NextFTCOpMode() {
         )
 
     override fun onStartButtonPressed() {
-        autonomousRoutine()
+        try {
+            autonomousRoutine()
+        }
+        catch (e: Exception){
+            telemetry.addData("tag not found", e.message)
+            telemetry.update()
+        }
     }
 
 
