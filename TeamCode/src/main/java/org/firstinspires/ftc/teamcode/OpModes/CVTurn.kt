@@ -30,15 +30,20 @@ class CVTurn : NextFTCOpMode() {
 
     val aprilTagProcessor = AprilTagProcessor.Builder().setLensIntrinsics(2.762715009545436e+02, 2.763737697338531e+02, 1.594582870508608e+02, 1.218982052056785e+02).build()
 
-    val visionPortal = VisionPortal.Builder().setCamera(
-        hardwareMap.get(
-            WebcamName::class.java,
-            "Webcam 1"
-        )).setCameraResolution(Size(640, 240)).setStreamFormat(VisionPortal.StreamFormat.MJPEG).addProcessor(aprilTagProcessor).build()
-
+    lateinit var visionPortal: VisionPortal
 
 
     var angle = 0.0
+
+    override fun onInit() {
+        visionPortal = VisionPortal.Builder()
+            .setCamera(
+                hardwareMap.get(
+                    WebcamName::class.java,
+                    "Webcam 1"
+                )).setCameraResolution(Size(640, 240)).setStreamFormat(VisionPortal.StreamFormat.MJPEG).addProcessor(aprilTagProcessor).build()
+
+    }
 
     private val autonomousRoutine: Command
         get() = SequentialGroup(
