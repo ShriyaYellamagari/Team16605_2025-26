@@ -44,5 +44,12 @@ class TeleOpProgram : NextFTCOpMode() {
             .whenBecomesTrue { Outtake.outtakeOn() }
             .whenBecomesFalse { Outtake.outtakeStop() }
 
+
+        //------ INTAKE - BUTTON B ------
+        button { gamepad2.b }
+            .toggleOnBecomesTrue()
+            .whenBecomesTrue { Intake.intakeOn() }
+            .whenBecomesFalse { Intake.intakeStop() }
+
     }
 }

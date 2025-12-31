@@ -17,6 +17,7 @@
             <RevRoboticsUltraplanetaryHDHexMotor name="intake" port="2" />
         </LynxModule>
     </LynxUsbDevice>
+    <Webcam name="Webcam 1" serialNumber="UC762" />
 
 
 </Robot>

@@ -20,10 +20,11 @@ class shootertest : LinearOpMode(){
 
         waitForStart()
         while (opModeIsActive()) {
-            //motor1.power = gamepad1.right_trigger.toDouble()
-            //motor2.power = -gamepad1.right_trigger.toDouble()
-            //intake.power = -gamepad1.left_trigger.toDouble()
+            motor1.power = gamepad1.right_trigger.toDouble()
+            motor2.power = -gamepad1.right_trigger.toDouble()
+            intake.power = -gamepad1.left_trigger.toDouble()
 
+            /*
             if (gamepad1.x && !xPressed) {
                 outtakeOn = !outtakeOn
                 xPressed = true
@@ -59,7 +60,7 @@ class shootertest : LinearOpMode(){
             telemetry.addData("Outtake power", motor1.power)
             telemetry.addData("Intake power", intake.power)
             telemetry.update()
-
+             */
 
         }
     }

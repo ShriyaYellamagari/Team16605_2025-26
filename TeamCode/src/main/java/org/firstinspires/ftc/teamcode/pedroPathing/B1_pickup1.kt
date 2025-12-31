@@ -7,6 +7,13 @@ import com.pedropathing.paths.PathChain
 import com.pedropathing.util.Timer
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous
 import com.qualcomm.robotcore.eventloop.opmode.OpMode
+import dev.nextftc.core.components.BindingsComponent
+import dev.nextftc.core.components.SubsystemComponent
+import dev.nextftc.extensions.pedro.PedroComponent
+import dev.nextftc.ftc.NextFTCOpMode
+import dev.nextftc.ftc.components.BulkReadComponent
+import org.firstinspires.ftc.teamcode.subsystems.Intake
+import org.firstinspires.ftc.teamcode.subsystems.Outtake
 import org.firstinspires.ftc.vision.VisionPortal
 import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor
 
@@ -21,20 +28,20 @@ class B1_pickup1: OpMode() {
 
     // -------------------- INITIALIZING POSES --------------------
     private val startPose = Pose(56.75, 8.75, Math.toRadians(-90.0))
-    private val shootPose = Pose(56.75, 16.0,Math.toRadians(-70.0))
+    private val shootPose = Pose(56.75, 16.0, Math.toRadians(-70.0))
     private val tape1Pose = Pose(42.0, 36.0, Math.toRadians(180.0))
     private val pickup1Pose = Pose(20.0, 36.0, Math.toRadians(180.0))
 
     // -------------------- PATH INITIALIZING --------------------
     private var startShoot: PathChain? = null
     private var Pickup1: PathChain? = null
-    private var shootPickup1 : PathChain? = null
+    private var shootPickup1: PathChain? = null
 
 
     fun buildPaths() {
         startShoot = follower.pathBuilder()
             .addPath(BezierLine(startPose, shootPose))
-            .setLinearHeadingInterpolation(startPose.heading,shootPose.heading)
+            .setLinearHeadingInterpolation(startPose.heading, shootPose.heading)
             .setVelocityConstraint(2.0)
             //.setTranslationalConstraint(1.0)
             .setHeadingConstraint(Math.toRadians(3.0))
@@ -44,7 +51,7 @@ class B1_pickup1: OpMode() {
 
         Pickup1 = follower.pathBuilder()
             .addPath(BezierLine(shootPose, tape1Pose))
-            .setLinearHeadingInterpolation(shootPose.heading,tape1Pose.heading)
+            .setLinearHeadingInterpolation(shootPose.heading, tape1Pose.heading)
             .addPath(BezierLine(tape1Pose, pickup1Pose))
             .setConstantHeadingInterpolation(pickup1Pose.heading)
             .build()
@@ -136,5 +143,4 @@ class B1_pickup1: OpMode() {
     /** This method is called continuously after Init while waiting for "play".  */
     //override fun init_loop() {}
     //override fun stop() {}
-
 }

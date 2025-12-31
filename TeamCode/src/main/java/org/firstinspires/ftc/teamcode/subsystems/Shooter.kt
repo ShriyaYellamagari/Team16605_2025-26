@@ -26,19 +26,23 @@ object Shooter : Subsystem {
     val leadMotor = VoltageCompensatingMotor(MotorEx("front_Left"))
     val folowerMotor = VoltageCompensatingMotor(MotorEx("front_Right").reversed())
 
-    val shooter = MotorGroup(leadMotor, folowerMotor)
+    val shooter = MotorGroup(leadMotor/*, folowerMotor*/)
 
 
-    val gear = 3.61 * 5.23
+    val gear = 1.0 //3.61 * 5.23 //*2.89 keep 1 if no ratio
     val nom = 12.0
     val rpm = 5960.0
     val kVGuess = (12/nom)*(1/(rpm/gear)) // v*min/rot
 
     @JvmField
-    var PID = PIDCoefficients(0.0)
+    var PID = PIDCoefficients(0.0) // TODO: Make it oscillate around the target vel
+    // Increase if recover after shooting is too slow. Decrease of overshoots the recovery.
 
     @JvmField
-    var FeedForward = BasicFeedforwardParameters(kV = kVGuess, kS = 0.0)
+    var FeedForward = BasicFeedforwardParameters(kV = kVGuess, kS = 0.0) //kv = 0.003125.. ks = 0.04
+
+    // ks is lowest value before spinning
+    // kv is value to maintain target speed
 
     var controller = controlSystem {
         velPid(PID).basicFF(FeedForward)
@@ -46,13 +50,13 @@ object Shooter : Subsystem {
 
 
     override fun periodic() {
+        /*if(abs(controller.goal.velocity-0.0)<1e-4)
+            shooter.power = 0.0
+        else*/
+        shooter.power = controller.calculate(KineticState(velocity = shooter.velocity*60/(28*gear)))
         controller = controlSystem {
             velPid(PID).basicFF(FeedForward)
         }
-        if(abs(controller.goal.velocity-0.0)<1e-4)
-            shooter.power = 0.0
-        else
-            shooter.power = controller.calculate(KineticState(velocity = shooter.velocity*60/(28*gear)))
     }
 
     //TODO: dist (in) to vel (rpm)
