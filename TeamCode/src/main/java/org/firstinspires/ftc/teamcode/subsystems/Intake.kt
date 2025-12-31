@@ -19,9 +19,4 @@ object Intake : Subsystem {
     val intakeReverse = SetPower(intake, -intakePower).requires(this)
     val intakeStop = SetPower(intake, 0.0).requires(this)
 
-
-    //override fun initialize() {
-        //intakeStop.schedule()
-    //}
-
 }

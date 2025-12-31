@@ -8,6 +8,15 @@
             <RevRoboticsUltraplanetaryHDHexMotor name="rear_Right" port="3" />
             <ContinuousRotationServo name="indexer" port="1" />
             <goBILDAPinpoint name="pinpoint" port="0" bus="0" />
+
+        </LynxModule>
+
+        <LynxModule name="Expansion Hub 2" port="2">
+            <RevRoboticsUltraplanetaryHDHexMotor name="motor1" port="0" />
+            <RevRoboticsUltraplanetaryHDHexMotor name="motor2" port="1" />
+            <RevRoboticsUltraplanetaryHDHexMotor name="intake" port="2" />
         </LynxModule>
     </LynxUsbDevice>
+
+
 </Robot>
