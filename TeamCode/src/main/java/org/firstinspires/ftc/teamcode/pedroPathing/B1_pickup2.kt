@@ -3,12 +3,20 @@ package org.firstinspires.ftc.teamcode.pedroPathing
 import com.pedropathing.follower.Follower
 import com.pedropathing.geometry.BezierCurve
 import com.pedropathing.geometry.BezierLine
-import com.pedropathing.geometry.BezierPoint
 import com.pedropathing.geometry.Pose
 import com.pedropathing.paths.PathChain
 import com.pedropathing.util.Timer
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous
 import com.qualcomm.robotcore.eventloop.opmode.OpMode
+import dev.nextftc.core.components.BindingsComponent
+import dev.nextftc.core.components.SubsystemComponent
+import dev.nextftc.extensions.pedro.PedroComponent
+import dev.nextftc.ftc.NextFTCOpMode
+import dev.nextftc.ftc.components.BulkReadComponent
+import org.firstinspires.ftc.teamcode.subsystems.Intake
+import org.firstinspires.ftc.teamcode.subsystems.Outtake
+import org.firstinspires.ftc.vision.VisionPortal
+import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor
 
 @Autonomous(name = "B1_pickup2", group = "Autonomous")
 class B1_pickup2: OpMode() {
@@ -16,37 +24,24 @@ class B1_pickup2: OpMode() {
     private lateinit var follower: Follower
     private lateinit var opModeTimer: Timer
     private lateinit var pathTimer: Timer
-
     private var pathState: Int = 0
 
 
     // -------------------- INITIALIZING POSES --------------------
-    private val startPose = Pose(56.75, 8.75, Math.toRadians(-90.0))
-    private val shootPose = Pose(56.75, 16.0,Math.toRadians(-70.0))
-    private val tape1Pose = Pose(42.0, 36.0, Math.toRadians(180.0))
-    private val pickup1Pose = Pose(20.0, 36.0, Math.toRadians(180.0))
-    private val tape2Pose = Pose(42.0, 60.0, Math.toRadians(180.0))
-    private val pickup2Pose = Pose(20.0, 60.0, Math.toRadians(180.0))
-    private val gatePose = Pose(20.0, 63.0, Math.toRadians(180.0))
-
-    private val hitGatePose = Pose(17.0, 63.0, Math.toRadians(180.0))
-
-    private val shootPose2 = Pose(65.0, 87.0, Math.toRadians(-40.0))
-
-    //private val c1 = BezierPoint(53.0, 67.0,)
+    private val startPose = Poses.B1_start
+    private val shootPose = Poses.B1_shoot
+    private val tape1Pose = Poses.B1_tape1
+    private val pickup1Pose = Poses.B1_pickup1
+    private val endPose = Poses.B1_end
 
     // -------------------- PATH INITIALIZING --------------------
     private var startShoot: PathChain? = null
 
-    private var Pickup1: PathChain? = null
+    private var pickup1: PathChain? = null
 
     private var shootPickup1 : PathChain? = null
 
-    private var Pickup2: PathChain? = null
-
-    private var gate : PathChain? = null
-
-    private var shootPickup2 : PathChain? = null
+    private var shootToEnd: PathChain? = null
 
 
     fun buildPaths() {
@@ -54,12 +49,10 @@ class B1_pickup2: OpMode() {
             .addPath(BezierLine(startPose, shootPose))
             .setLinearHeadingInterpolation(startPose.heading,shootPose.heading)
             .setVelocityConstraint(2.0)
-            //.setTranslationalConstraint(1.0)
             .setHeadingConstraint(Math.toRadians(3.0))
-            //.setTimeoutConstraint(500.0)
             .build()
 
-        Pickup1 = follower.pathBuilder()
+        pickup1 = follower.pathBuilder()
             .addPath(BezierLine(shootPose, tape1Pose))
             .setLinearHeadingInterpolation(shootPose.heading, tape1Pose.heading)
             .addPath(BezierLine(tape1Pose, pickup1Pose))
@@ -67,33 +60,20 @@ class B1_pickup2: OpMode() {
             .build()
 
         shootPickup1 = follower.pathBuilder()
-            .addPath(BezierLine(pickup1Pose, shootPose))
+            .addPath(BezierCurve(
+                pickup1Pose,
+                Pose(50.0, 54.0, 0.0),  // CONTROL POINT - CHANGE HEADING
+                shootPose
+            ))
             .setLinearHeadingInterpolation(pickup1Pose.heading, shootPose.heading)
             .setVelocityConstraint(2.0)
             .setHeadingConstraint(Math.toRadians(3.0))
             .build()
 
-        Pickup2 = follower.pathBuilder()
-            .addPath(BezierLine(shootPose, tape2Pose))
-            .setConstantHeadingInterpolation(tape2Pose.heading)
-            .addPath(BezierLine(tape2Pose, pickup2Pose))
-            .setConstantHeadingInterpolation(pickup2Pose.heading)
+        shootToEnd = follower.pathBuilder()
+            .addPath(BezierLine(shootPose, endPose))
+            .setLinearHeadingInterpolation(shootPose.heading, endPose.heading)
             .build()
-
-        gate = follower.pathBuilder()
-            .addPath(BezierLine(pickup2Pose, gatePose))
-            .setConstantHeadingInterpolation(gatePose.heading)
-            .addPath(BezierLine(gatePose, hitGatePose))
-            .setConstantHeadingInterpolation(gatePose.heading)
-            .build()
-
-        shootPickup2 = follower.pathBuilder()
-            //.addPath(BezierCurve(gatePose, c1,  shootPose2))
-            //.setLinearHeadingInterpolation(gatePose.heading, shootPose2.heading)
-            .addPath(BezierLine(gatePose, shootPose2))
-            .setLinearHeadingInterpolation(gatePose.heading, shootPose2.heading)
-            .build()
-
     }
 
 
@@ -106,13 +86,10 @@ class B1_pickup2: OpMode() {
                 setPathState(1)
             }
             1 ->
-                // Checks the robot's position & will wait until robot's pos is close (1in away) from the shootPose's pos
                 if (!follower.isBusy()) {
 
-                    /* Since this is a pathChain, we can have Pedro hold the end point while we are grabbing the sample */
-
-                    follower.followPath(Pickup1, true)
-                    setPathState(2) //resets timer and makes new state
+                    follower.followPath(pickup1, true)
+                    setPathState(2)
                 }
             2 ->
                 if (!follower.isBusy()) {
@@ -121,25 +98,14 @@ class B1_pickup2: OpMode() {
                 }
             3 ->
                 if (!follower.isBusy()) {
-                    follower.followPath(Pickup2, true)
+                    follower.followPath(shootToEnd, true)
                     setPathState(4)
                 }
             4 ->
                 if (!follower.isBusy()) {
-                    follower.followPath(gate, true)
-                    setPathState(5)
-                }
-            5 ->
-                if (!follower.isBusy()) {
-                    follower.followPath(shootPickup2, true)
                     setPathState(-1)
                 }
 
-            8 ->
-                if (!follower.isBusy()) {
-                    // Set the state to a Case we won't use or define, so it just stops running an new paths
-                    setPathState(-1)
-                }
 
         }
     }
@@ -153,7 +119,6 @@ class B1_pickup2: OpMode() {
 
     // -------------------- INIT AND LOOP METHODS --------------------
 
-    /** Called once at the init of the OpMode. */
     override fun init() {
         pathTimer = Timer()
         opModeTimer = Timer()
@@ -166,14 +131,12 @@ class B1_pickup2: OpMode() {
         // TODO add in any other init mechanisms
     }
 
-    /** This method is called once at the start of the OpMode.
-     * It runs all the setup actions, including building paths and starting the path system  */
+
     override fun start() {
         opModeTimer.resetTimer()
         setPathState(0)
     }
 
-    /** This is the main loop of the OpMode, it will run repeatedly after clicking "Play".  */
     override fun loop() {
         // These loop the movements of the robot, MUST be called continuously in order to work
         follower.update()
@@ -186,9 +149,4 @@ class B1_pickup2: OpMode() {
         telemetry.addData("heading", follower.getPose().getHeading())
         telemetry.update()
     }
-
-    /** This method is called continuously after Init while waiting for "play".  */
-    //override fun init_loop() {}
-    //override fun stop() {}
-
 }

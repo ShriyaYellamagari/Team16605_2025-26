@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.pedroPathing
 
 import com.pedropathing.follower.Follower
+import com.pedropathing.geometry.BezierCurve
 import com.pedropathing.geometry.BezierLine
 import com.pedropathing.geometry.Pose
 import com.pedropathing.paths.PathChain
@@ -27,41 +28,65 @@ class B1_pickup1: OpMode() {
 
 
     // -------------------- INITIALIZING POSES --------------------
-    private val startPose = Pose(56.75, 8.75, Math.toRadians(-90.0))
-    private val shootPose = Pose(56.75, 16.0, Math.toRadians(-70.0))
-    private val tape1Pose = Pose(42.0, 36.0, Math.toRadians(180.0))
-    private val pickup1Pose = Pose(20.0, 36.0, Math.toRadians(180.0))
+    private val startPose = Poses.B1_start
+    private val shootPose = Poses.B1_shoot
+    private val tape1Pose = Poses.B1_tape1
+    private val pickup1Pose = Poses.B1_pickup1
+    private val endPose = Poses.B1_end
 
     // -------------------- PATH INITIALIZING --------------------
     private var startShoot: PathChain? = null
-    private var Pickup1: PathChain? = null
-    private var shootPickup1: PathChain? = null
+
+    private var tape1: PathChain? = null
+
+    private var pickup1: PathChain? = null
+
+    private var shootPickup1 : PathChain? = null
+
+    private var shootToEnd: PathChain? = null
 
 
     fun buildPaths() {
         startShoot = follower.pathBuilder()
             .addPath(BezierLine(startPose, shootPose))
             .setLinearHeadingInterpolation(startPose.heading, shootPose.heading)
-            .setVelocityConstraint(2.0)
-            //.setTranslationalConstraint(1.0)
-            .setHeadingConstraint(Math.toRadians(3.0))
-            //.setTimeoutConstraint(500.0)
-
+            .setHeadingConstraint(Math.toRadians(2.0))
+            .setTranslationalConstraint(0.0)
+            .setVelocityConstraint(1.0)
             .build()
 
-        Pickup1 = follower.pathBuilder()
+        tape1 = follower.pathBuilder()
             .addPath(BezierLine(shootPose, tape1Pose))
             .setLinearHeadingInterpolation(shootPose.heading, tape1Pose.heading)
+            .setHeadingConstraint(Math.toRadians(2.0))
+            .setTranslationalConstraint(0.0)
+            .setVelocityConstraint(1.0)
+            .build()
+
+        pickup1 = follower.pathBuilder()
             .addPath(BezierLine(tape1Pose, pickup1Pose))
             .setConstantHeadingInterpolation(pickup1Pose.heading)
+            .setTranslationalConstraint(0.0)
+            .setVelocityConstraint(1.0)
             .build()
 
         shootPickup1 = follower.pathBuilder()
-            .addPath(BezierLine(pickup1Pose, shootPose))
-            .setConstantHeadingInterpolation(shootPose.heading)
+            .addPath(BezierCurve(
+                pickup1Pose,
+                Pose(47.0, 42.0, 0.0),  // CONTROL POINT - CHANGE HEADING
+                shootPose
+            ))
+            .setLinearHeadingInterpolation(pickup1Pose.heading, shootPose.heading)
+            .setHeadingConstraint(Math.toRadians(2.0))
+            .setTranslationalConstraint(0.0)
+            .build()
+
+        shootToEnd = follower.pathBuilder()
+            .addPath(BezierLine(shootPose, endPose))
+            .setLinearHeadingInterpolation(shootPose.heading, endPose.heading)
+            .setTranslationalConstraint(0.0)
             .build()
     }
-
 
     // -------------------- MANAGING PATH STATES --------------------
 
@@ -71,28 +96,33 @@ class B1_pickup1: OpMode() {
                 follower.followPath(startShoot)
                 setPathState(1)
             }
-
             1 ->
-                // Checks the robot's position & will wait until robot's pos is close (1in away) from the shootPose's pos
                 if (!follower.isBusy()) {
 
-                    /* Since this is a pathChain, we can have Pedro hold the end point while we are grabbing the sample */
-
-                    follower.followPath(Pickup1, true)
-                    setPathState(2) //resets timer and makes new state
+                    follower.followPath(tape1, true)
+                    setPathState(2)
                 }
-
             2 ->
                 if (!follower.isBusy()) {
-                    follower.followPath(shootPickup1, true)
+
+                    follower.followPath(pickup1, true)
                     setPathState(3)
                 }
-
             3 ->
                 if (!follower.isBusy()) {
-                    // Set the state to a Case we won't use or define, so it just stops running an new paths
+                    follower.followPath(shootPickup1, true)
+                    setPathState(4)
+                }
+            4 ->
+                if (!follower.isBusy()) {
+                    follower.followPath(shootToEnd, true)
+                    setPathState(5)
+                }
+            5 ->
+                if (!follower.isBusy()) {
                     setPathState(-1)
                 }
+
 
         }
     }
@@ -106,7 +136,6 @@ class B1_pickup1: OpMode() {
 
     // -------------------- INIT AND LOOP METHODS --------------------
 
-    /** Called once at the init of the OpMode. */
     override fun init() {
         pathTimer = Timer()
         opModeTimer = Timer()
@@ -119,14 +148,12 @@ class B1_pickup1: OpMode() {
         // TODO add in any other init mechanisms
     }
 
-    /** This method is called once at the start of the OpMode.
-     * It runs all the setup actions, including building paths and starting the path system  */
+
     override fun start() {
         opModeTimer.resetTimer()
         setPathState(0)
     }
 
-    /** This is the main loop of the OpMode, it will run repeatedly after clicking "Play".  */
     override fun loop() {
         // These loop the movements of the robot, MUST be called continuously in order to work
         follower.update()
@@ -139,8 +166,4 @@ class B1_pickup1: OpMode() {
         telemetry.addData("heading", follower.getPose().getHeading())
         telemetry.update()
     }
-
-    /** This method is called continuously after Init while waiting for "play".  */
-    //override fun init_loop() {}
-    //override fun stop() {}
 }

@@ -13,7 +13,7 @@
 
         <LynxModule name="Expansion Hub 2" port="2">
             <RevRoboticsUltraplanetaryHDHexMotor name="motor1" port="0" />
-            <RevRoboticsUltraplanetaryHDHexMotor name="motor2" port="1" />
+            <RevRoboticsUltraplanetaryHDHexMotor name="motor2" port="3" />
             <RevRoboticsUltraplanetaryHDHexMotor name="intake" port="2" />
         </LynxModule>
     </LynxUsbDevice>

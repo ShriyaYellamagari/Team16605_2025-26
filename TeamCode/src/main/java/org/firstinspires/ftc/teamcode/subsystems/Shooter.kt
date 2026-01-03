@@ -23,13 +23,13 @@ import kotlin.math.abs
 object Shooter : Subsystem {
 
 
-    val leadMotor = VoltageCompensatingMotor(MotorEx("front_Left"))
-    val folowerMotor = VoltageCompensatingMotor(MotorEx("front_Right").reversed())
+    val leadMotor = VoltageCompensatingMotor(MotorEx("motor1"))
+    val folowerMotor = VoltageCompensatingMotor(MotorEx("motor2").reversed())
 
-    val shooter = MotorGroup(leadMotor/*, folowerMotor*/)
+    val shooter = MotorGroup(leadMotor, folowerMotor)
 
 
-    val gear = 1.0 //3.61 * 5.23 //*2.89 keep 1 if no ratio
+    val gear = 1.0 //3.61 * 5.23
     val nom = 12.0
     val rpm = 5960.0
     val kVGuess = (12/nom)*(1/(rpm/gear)) // v*min/rot
@@ -39,7 +39,7 @@ object Shooter : Subsystem {
     // Increase if recover after shooting is too slow. Decrease of overshoots the recovery.
 
     @JvmField
-    var FeedForward = BasicFeedforwardParameters(kV = kVGuess, kS = 0.0) //kv = 0.003125.. ks = 0.04
+    var FeedForward = BasicFeedforwardParameters(kV = kVGuess, kS = 0.0) //kv = 0.003125.. ks = 0.01
 
     // ks is lowest value before spinning
     // kv is value to maintain target speed

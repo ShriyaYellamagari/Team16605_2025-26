@@ -11,12 +11,14 @@ import dev.nextftc.hardware.powerable.SetPower
 object Intake : Subsystem {
 
     val intake = MotorEx("intake").reversed()
-
-    private const val intakePower = 1.0
-
+    var intakePower = 1.0
+    private const val intakeHalf = 0.5
 
     val intakeOn = SetPower(intake, intakePower).requires(this)
-    val intakeReverse = SetPower(intake, -intakePower).requires(this)
-    val intakeStop = SetPower(intake, 0.0).requires(this)
+    val intakeHalfOn = SetPower(intake, intakeHalf).requires(this)
 
+    val intakeReverse = SetPower(intake, -intakePower).requires(this)
+    val intakeHalfReverse = SetPower(intake, -intakeHalf).requires(this)
+
+    val intakeStop = SetPower(intake, 0.0).requires(this)
 }

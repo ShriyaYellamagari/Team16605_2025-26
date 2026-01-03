@@ -44,6 +44,7 @@ public class Constants {
             .xVelocity(64.02604903574066)
             .useBrakeModeInTeleOp(true)
             .yVelocity(56.79613921398254);
+//            .useVoltageCompensation(true)
 
     public static PinpointConstants localizerConstants = new PinpointConstants()
             .forwardPodY(-10.5/2.54)
