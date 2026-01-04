@@ -16,6 +16,7 @@ import dev.nextftc.hardware.impl.VoltageCompensatingMotor
 import dev.nextftc.hardware.powerable.PowerableGroup
 import dev.nextftc.hardware.powerable.SetPower
 import org.apache.commons.math3.analysis.interpolation.SplineInterpolator
+//import org.apache.commons.math3.analysis.interpolation.SplineInterpolator
 import org.firstinspires.ftc.teamcode.subsystems.Shooter.kVGuess
 import kotlin.math.abs
 
@@ -50,10 +51,10 @@ object Shooter : Subsystem {
 
 
     override fun periodic() {
-        /*if(abs(controller.goal.velocity-0.0)<1e-4)
+        if(abs(controller.goal.velocity-0.0)<1e-4)
             shooter.power = 0.0
-        else*/
-        shooter.power = controller.calculate(KineticState(velocity = shooter.velocity*60/(28*gear)))
+        else
+            shooter.power = controller.calculate(KineticState(velocity = shooter.velocity*60/(28*gear)))
         controller = controlSystem {
             velPid(PID).basicFF(FeedForward)
         }

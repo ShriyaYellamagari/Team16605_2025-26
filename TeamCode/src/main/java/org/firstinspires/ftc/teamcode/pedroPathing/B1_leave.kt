@@ -15,9 +15,10 @@ import dev.nextftc.extensions.pedro.FollowPath
 import dev.nextftc.extensions.pedro.PedroComponent
 import dev.nextftc.ftc.NextFTCOpMode
 import dev.nextftc.ftc.components.BulkReadComponent
+import dev.nextftc.hardware.controllable.RunToVelocity
 import org.firstinspires.ftc.teamcode.subsystems.Intake
 import org.firstinspires.ftc.teamcode.subsystems.Outtake
-
+import org.firstinspires.ftc.teamcode.subsystems.Shooter
 
 
 @Autonomous(name = "B1_leave")
@@ -26,7 +27,7 @@ class B1_leave : NextFTCOpMode() {
     init {
         addComponents(
             PedroComponent(Constants::createFollower),
-            SubsystemComponent(Intake, Outtake),
+            SubsystemComponent(Intake, Shooter),
             BulkReadComponent,
             BindingsComponent
         )
@@ -56,7 +57,8 @@ class B1_leave : NextFTCOpMode() {
     val autonomousRoutine: Command
         get() = SequentialGroup(
             FollowPath(startToEnd,true,0.5),
-            Delay(1.0)
+            Delay(1.0),
+            RunToVelocity(Shooter.controller,5000.0),
         )
 
 
@@ -85,18 +87,6 @@ class B1_leave : NextFTCOpMode() {
     // -------------------- INIT AND LOOP METHODS --------------------
 
     override fun onInit() {
-        /*
-        pathTimer = Timer()
-        opModeTimer = Timer()
-        opModeTimer.resetTimer()
-
-        follower = Constants.createFollower(hardwareMap)
-        buildPaths()
-        follower.setStartingPose(startPose)
-         */
-
-        follower = Follower(hardwareMap, FConstants::class.java, LConstants::class.java)
-        follower.setStartingPose(startPose)
         buildPaths()
     }
 
