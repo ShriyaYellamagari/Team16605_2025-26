@@ -19,6 +19,8 @@ import org.firstinspires.ftc.teamcode.pedroPathing.Constants
 import org.firstinspires.ftc.teamcode.subsystems.Intake
 import org.firstinspires.ftc.teamcode.subsystems.Intake.intake
 import org.firstinspires.ftc.teamcode.subsystems.Outtake
+import org.firstinspires.ftc.teamcode.subsystems.Outtake.outtake1
+import org.firstinspires.ftc.teamcode.subsystems.Outtake.outtake2
 import org.firstinspires.ftc.teamcode.subsystems.Shooter
 import org.firstinspires.ftc.teamcode.subsystems.Shooter.gear
 
@@ -48,14 +50,24 @@ class TeleOpProgram : NextFTCOpMode() {
         driverControlled()
 
 
-        //------ INTAKE - DPAD U+D (increase power) ------
+        //------ INTAKE - DPAD U+D (changees power) ------
         Gamepads.gamepad1.dpadUp whenBecomesTrue {
             intake.power = (intake.power + 0.1).coerceAtMost(1.0)
             //SetPower(intake,((intake.power + 0.1).coerceAtMost(1.0)) )
         }
-
         Gamepads.gamepad1.dpadDown whenBecomesTrue {
             intake.power = (intake.power - 0.1).coerceAtLeast(0.0)
+        }
+
+
+        //------ OUTTAKE - DPAD R+L (changes power) ------
+        Gamepads.gamepad1.dpadRight whenBecomesTrue {
+            outtake1.power = (outtake1.power + 0.005).coerceAtMost(1.0)
+            outtake2.power = (outtake2.power + 0.005).coerceAtMost(1.0)
+        }
+        Gamepads.gamepad1.dpadLeft whenBecomesTrue {
+            outtake1.power = (outtake1.power - 0.005).coerceAtLeast(0.0)
+            outtake2.power = (outtake2.power - 0.005).coerceAtLeast(0.0)
         }
 
 
@@ -71,6 +83,11 @@ class TeleOpProgram : NextFTCOpMode() {
             .whenBecomesTrue { Outtake.outtakeOn() }
             .whenBecomesFalse { Outtake.outtakeStop() }
 
+        //------ OUTTAKE - BUTTON START------
+        button { gamepad1.start }
+            .toggleOnBecomesTrue()
+            .whenBecomesTrue { Outtake.outtakeHalfOn() }
+            .whenBecomesFalse { Outtake.outtakeStop() }
 
 
         //------ INTAKE - BUTTON B ------
@@ -86,6 +103,24 @@ class TeleOpProgram : NextFTCOpMode() {
             .whenBecomesTrue { Intake.intakeHalfOn() }
             .whenBecomesFalse { Intake.intakeStop() }
 
+        //------ INTAKE - BUTTON A ------
+        button { gamepad1.a }
+            .toggleOnBecomesTrue()
+            .whenBecomesTrue { Intake.intakeHalfOn() }
+            .whenBecomesFalse { Intake.intakeStop() }
+
+    }
+
+    override fun onUpdate() {
+        telemetry.addData("Intake Power", intake.power)
+        telemetry.addData("Outtake1 power", outtake1.power)
+        telemetry.addData("Outtake1 power", outtake2.power)
+
+
+//        telemetry.addData("x", getPose().getX())
+//        telemetry.addData("y", getPose().getY())
+//        telemetry.addData("heading", getPose().getHeading())
+        telemetry.update()
 
         /*
         Shooter.controller.goal = KineticState(velocity=targetVel)
@@ -96,15 +131,6 @@ class TeleOpProgram : NextFTCOpMode() {
         joinedTelemetry.addData("Target", targetVel)
         joinedTelemetry.addData("KV", Shooter.FeedForward.kV)
         joinedTelemetry.update()
-
          */
-
-    }
-
-    override fun onUpdate() {
-        telemetry.addData("Intake's actual Power", intake.power)
-        telemetry.update()
     }
 }
-
-

@@ -13,6 +13,8 @@ object Outtake : Subsystem {
     val outtake2 = MotorEx("motor2").reversed()
 
     private const val outtakePower = 1.0
+    private const val outtakeHalf = 0.5
+
 
     val outtakeOn = ParallelGroup(
         SetPower(outtake1, outtakePower),
@@ -23,6 +25,11 @@ object Outtake : Subsystem {
     val outtakeStop = ParallelGroup(
         SetPower(outtake1, 0.0),
         SetPower(outtake2, 0.0)
+    ).requires(this)
+
+    val outtakeHalfOn = ParallelGroup(
+        SetPower(outtake1, outtakeHalf),
+        SetPower(outtake2, outtakeHalf)
     ).requires(this)
 
 }

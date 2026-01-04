@@ -95,7 +95,7 @@ class B1_leave : NextFTCOpMode() {
         follower.setStartingPose(startPose)
          */
 
-        follower = Follower(hardwareMap, FConstants::class.java, LConstants::class.java)
+        //follower = Follower(hardwareMap, FConstants::class.java, LConstants::class.java)
         follower.setStartingPose(startPose)
         buildPaths()
     }

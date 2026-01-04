@@ -14,6 +14,9 @@ object Poses {
     val B1_pickup1 = Pose(20.0, 36.0, Math.toRadians(180.0))
     val B1_end = Pose(42.0, 14.0, Math.toRadians(-90.0))
 
+    val B2_start = Pose()
+
+
 }
 
 //set constrain\]
