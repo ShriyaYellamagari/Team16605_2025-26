@@ -19,6 +19,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Intake
 import org.firstinspires.ftc.teamcode.subsystems.Outtake
 
 
+
 @Autonomous(name = "B1_leave")
 class B1_leave : NextFTCOpMode() {
 
@@ -59,8 +60,6 @@ class B1_leave : NextFTCOpMode() {
         )
 
 
-
-
     //------------------------------------
 
     /*
@@ -85,7 +84,8 @@ class B1_leave : NextFTCOpMode() {
 
     // -------------------- INIT AND LOOP METHODS --------------------
 
-    /*override fun onInit() {
+    override fun onInit() {
+        /*
         pathTimer = Timer()
         opModeTimer = Timer()
         opModeTimer.resetTimer()
@@ -93,9 +93,14 @@ class B1_leave : NextFTCOpMode() {
         follower = Constants.createFollower(hardwareMap)
         buildPaths()
         follower.setStartingPose(startPose)
+         */
+
+        follower = Follower(hardwareMap, FConstants::class.java, LConstants::class.java)
+        follower.setStartingPose(startPose)
+        buildPaths()
     }
 
-     */
+
 
     override fun onStartButtonPressed() {
         //opModeTimer.resetTimer()
