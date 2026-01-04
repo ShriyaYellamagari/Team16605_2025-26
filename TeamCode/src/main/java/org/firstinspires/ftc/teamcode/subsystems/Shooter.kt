@@ -1,31 +1,27 @@
 package org.firstinspires.ftc.teamcode.subsystems
 
+//import org.apache.commons.math3.analysis.interpolation.SplineInterpolator
 import com.bylazar.configurables.annotations.Configurable
+import com.pedropathing.ftc.drivetrains.Mecanum
 import dev.nextftc.control.KineticState
 import dev.nextftc.control.builder.controlSystem
 import dev.nextftc.control.feedback.PIDCoefficients
-import dev.nextftc.control.feedforward.BasicFeedforward
 import dev.nextftc.control.feedforward.BasicFeedforwardParameters
-import dev.nextftc.core.commands.groups.ParallelGroup
 import dev.nextftc.core.subsystems.Subsystem
-import dev.nextftc.functionalInterfaces.ConfiguratorMarker
+import dev.nextftc.extensions.pedro.PedroComponent
 import dev.nextftc.hardware.controllable.MotorGroup
-import dev.nextftc.hardware.controllable.RunToVelocity
 import dev.nextftc.hardware.impl.MotorEx
 import dev.nextftc.hardware.impl.VoltageCompensatingMotor
-import dev.nextftc.hardware.powerable.PowerableGroup
-import dev.nextftc.hardware.powerable.SetPower
 import org.apache.commons.math3.analysis.interpolation.SplineInterpolator
-//import org.apache.commons.math3.analysis.interpolation.SplineInterpolator
-import org.firstinspires.ftc.teamcode.subsystems.Shooter.kVGuess
 import kotlin.math.abs
+import dev.nextftc.extensions.pedro.PedroComponent.Companion.follower
 
 @Configurable
 object Shooter : Subsystem {
 
 
-    val leadMotor = VoltageCompensatingMotor(MotorEx("motor1"))
-    val folowerMotor = VoltageCompensatingMotor(MotorEx("motor2").reversed())
+    val leadMotor = VoltageCompensatingMotor(MotorEx("motor1"), follower.drivetrain::getVoltage)
+    val folowerMotor = VoltageCompensatingMotor(MotorEx("motor2").reversed(), follower.drivetrain::getVoltage)
 
     val shooter = MotorGroup(leadMotor, folowerMotor)
 
