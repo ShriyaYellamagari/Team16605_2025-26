@@ -25,8 +25,6 @@ import gay.zharel.fateweaver.flight.FlightRecorder
 import org.firstinspires.ftc.teamcode.pedroPathing.Constants
 import org.firstinspires.ftc.teamcode.subsystems.Intake
 import org.firstinspires.ftc.teamcode.subsystems.Intake.intake
-import org.firstinspires.ftc.teamcode.subsystems.Outtake
-import org.firstinspires.ftc.teamcode.subsystems.Outtake.outtake
 import org.firstinspires.ftc.teamcode.subsystems.Shooter
 import org.firstinspires.ftc.teamcode.subsystems.Shooter.shooter
 import kotlin.math.abs

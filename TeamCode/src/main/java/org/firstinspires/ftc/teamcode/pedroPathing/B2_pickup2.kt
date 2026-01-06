@@ -18,7 +18,6 @@ import dev.nextftc.ftc.NextFTCOpMode
 import dev.nextftc.ftc.components.BulkReadComponent
 import dev.nextftc.hardware.controllable.RunToVelocity
 import org.firstinspires.ftc.teamcode.subsystems.Intake
-import org.firstinspires.ftc.teamcode.subsystems.Outtake
 import org.firstinspires.ftc.teamcode.subsystems.Shooter
 
 
