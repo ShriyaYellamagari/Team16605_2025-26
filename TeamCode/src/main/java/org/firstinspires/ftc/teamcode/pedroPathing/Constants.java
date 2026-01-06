@@ -16,7 +16,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 
 public class Constants {
     public static FollowerConstants followerConstants = new FollowerConstants()
-            .mass(12.4/2.205)
+                        /*.mass(12.4/2.205)
             .forwardZeroPowerAcceleration(-47.73616775111556)
             .lateralZeroPowerAcceleration(-62.82265819441674)
             .translationalPIDFCoefficients(new PIDFCoefficients(0.04,0,0.015,0.02))
@@ -29,11 +29,18 @@ public class Constants {
 
     //.useSecondaryTranslationalPIDF(true)
             //.useSecondaryHeadingPIDF(true)
-            //.useSecondaryDrivePIDF(true);
+            //.useSecondaryDrivePIDF(true);*/
+
+
+            ;
+
 
     public static MecanumConstants driveConstants = new MecanumConstants()
             .maxPower(1)
-            .rightFrontMotorName("front_Right")
+            .useVoltageCompensation(true)
+            .useBrakeModeInTeleOp(true)
+
+            /*.rightFrontMotorName("front_Right")
             .rightRearMotorName("rear_Right")
             .leftRearMotorName("rear_Left")
             .leftFrontMotorName("front_Left")
@@ -44,16 +51,20 @@ public class Constants {
             .xVelocity(64.02604903574066)
             .useBrakeModeInTeleOp(true)
             .yVelocity(56.79613921398254);
-//            .useVoltageCompensation(true)
+//            .useVoltageCompensation(true)*/
+            ;
 
     public static PinpointConstants localizerConstants = new PinpointConstants()
-            .forwardPodY(-10.5/2.54)
-            .strafePodX(0.5/2.54)
             .distanceUnit(DistanceUnit.INCH)
             .hardwareMapName("pinpoint")
             .encoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD)
             .forwardEncoderDirection(GoBildaPinpointDriver.EncoderDirection.FORWARD)
-            .strafeEncoderDirection(GoBildaPinpointDriver.EncoderDirection.FORWARD);
+            .strafeEncoderDirection(GoBildaPinpointDriver.EncoderDirection.FORWARD)
+
+            /*.forwardPodY(-10.5/2.54)
+            .strafePodX(0.5/2.54)*/
+
+            ;
 
     public static PathConstraints pathConstraints = new PathConstraints(
             0.99,
