@@ -2,27 +2,37 @@ package org.firstinspires.ftc.teamcode.pedroPathing
 
 import com.pedropathing.follower.Follower
 import com.pedropathing.geometry.BezierLine
-import com.pedropathing.geometry.Pose
 import com.pedropathing.paths.PathChain
 import com.pedropathing.util.Timer
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous
 import com.qualcomm.robotcore.eventloop.opmode.OpMode
+import dev.nextftc.core.commands.Command
+import dev.nextftc.core.commands.delays.Delay
+import dev.nextftc.core.commands.groups.SequentialGroup
 import dev.nextftc.core.components.BindingsComponent
 import dev.nextftc.core.components.SubsystemComponent
+import dev.nextftc.extensions.pedro.FollowPath
 import dev.nextftc.extensions.pedro.PedroComponent
 import dev.nextftc.ftc.NextFTCOpMode
 import dev.nextftc.ftc.components.BulkReadComponent
+import dev.nextftc.hardware.controllable.RunToVelocity
 import org.firstinspires.ftc.teamcode.subsystems.Intake
 import org.firstinspires.ftc.teamcode.subsystems.Outtake
-import org.firstinspires.ftc.vision.VisionPortal
-import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor
+import org.firstinspires.ftc.teamcode.subsystems.Shooter
 
-@Autonomous(name = "B1_preload", group = "Autonomous")
-class B1_preload: OpMode() {
+
+@Autonomous(name = "B1_preload")
+class B1_preload : NextFTCOpMode() {
+
+    init {
+        addComponents(
+            PedroComponent(Constants::createFollower),
+            SubsystemComponent(Intake, Shooter),
+            BulkReadComponent
+        )
+    }
 
     private lateinit var follower: Follower
-    private lateinit var opModeTimer: Timer
-    private lateinit var pathTimer: Timer
     private var pathState: Int = 0
 
 
@@ -32,82 +42,42 @@ class B1_preload: OpMode() {
     private val endPose = Poses.B1_end
 
     // -------------------- PATH INITIALIZING --------------------
-    private var startShoot: PathChain? = null
-    private var shootToEnd: PathChain? = null
+    private lateinit var shootPreload: PathChain
+    private lateinit var leave: PathChain
 
 
     fun buildPaths() {
-        startShoot = follower.pathBuilder()
-            .addPath(BezierLine(startPose, shootPose))
-            .setLinearHeadingInterpolation(startPose.heading, shootPose.heading)
-            .setHeadingConstraint(Math.toRadians(2.0))
-            .setTranslationalConstraint(0.0)
-            .setVelocityConstraint(1.0)
+        shootPreload = follower.pathBuilder()
+            .addPath(BezierLine(startPose,shootPose))
+            .setLinearHeadingInterpolation(startPose.heading,shootPose.heading)
             .build()
-
-        shootToEnd = follower.pathBuilder()
+        leave = follower.pathBuilder()
             .addPath(BezierLine(shootPose, endPose))
-            .setLinearHeadingInterpolation(shootPose.heading, endPose.heading)
-            .setTranslationalConstraint(0.0)
+            .setLinearHeadingInterpolation(shootPose.heading,endPose.heading)
             .build()
-
     }
 
+    // --------------------------------------------------------
 
-    // -------------------- MANAGING PATH STATES --------------------
-
-    fun autonomousPathUpdate() {
-        when (pathState) {
-            0 -> {
-                follower.followPath(startShoot)
-                setPathState(1)
-            }
-
-            1 ->
-                if (!follower.isBusy()) {
-                    follower.followPath(shootToEnd, true)
-                    setPathState(2) //resets timer and makes new state
-                }
-
-            2 ->
-                if (!follower.isBusy()) {
-                    setPathState(-1)
-                }
-
-        }
-    }
-
-    fun setPathState(pState: Int) {
-        pathState = pState
-        pathTimer.resetTimer()
-    }
-
+    val autonomousRoutine: Command
+        get() = SequentialGroup(
+            FollowPath(shootPreload,true),
+            RunToVelocity(Shooter.controller, 5000.0),
+            //HoldVelocity??
+            FollowPath(leave,true)
+            )
 
     // -------------------- INIT AND LOOP METHODS --------------------
 
-    override fun init() {
-        pathTimer = Timer()
-        opModeTimer = Timer()
-        opModeTimer.resetTimer()
-
-        follower = Constants.createFollower(hardwareMap)
+    override fun onInit() {
         buildPaths()
-        follower.setStartingPose(startPose)
-
-        // TODO add in any other init mechanisms
     }
 
-    override fun start() {
-        opModeTimer.resetTimer()
-        setPathState(0)
+    override fun onStartButtonPressed() {
+        autonomousRoutine()
     }
 
-    override fun loop() {
-        // These loop the movements of the robot, MUST be called continuously in order to work
-        follower.update()
-        autonomousPathUpdate()
-
-        // Feedback to Driver Hub for debugging
+    override fun onUpdate() {
         telemetry.addData("path state", pathState)
         telemetry.addData("x", follower.getPose().getX())
         telemetry.addData("y", follower.getPose().getY())

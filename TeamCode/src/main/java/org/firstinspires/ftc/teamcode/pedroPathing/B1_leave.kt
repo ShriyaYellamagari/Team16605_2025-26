@@ -15,9 +15,10 @@ import dev.nextftc.extensions.pedro.FollowPath
 import dev.nextftc.extensions.pedro.PedroComponent
 import dev.nextftc.ftc.NextFTCOpMode
 import dev.nextftc.ftc.components.BulkReadComponent
+import dev.nextftc.hardware.controllable.RunToVelocity
 import org.firstinspires.ftc.teamcode.subsystems.Intake
 import org.firstinspires.ftc.teamcode.subsystems.Outtake
-
+import org.firstinspires.ftc.teamcode.subsystems.Shooter
 
 
 @Autonomous(name = "B1_leave")
@@ -26,9 +27,8 @@ class B1_leave : NextFTCOpMode() {
     init {
         addComponents(
             PedroComponent(Constants::createFollower),
-            SubsystemComponent(Intake, Outtake),
-            BulkReadComponent,
-            BindingsComponent
+            SubsystemComponent(Intake, Shooter),
+            BulkReadComponent
         )
     }
 
@@ -39,68 +39,34 @@ class B1_leave : NextFTCOpMode() {
 
 
     // -------------------- INITIALIZING POSES --------------------
-    private val startPose = Poses.B1_leave_start
-    private val endPose = Poses.B1_leave_end
+    private val startPose = Poses.B1_start
+    private val endPose = Poses.B1_end
 
     // -------------------- PATH INITIALIZING --------------------
-    private lateinit var startToEnd: PathChain
+    private lateinit var leave: PathChain
 
     fun buildPaths() {
-        startToEnd = follower.pathBuilder()
+        leave = follower.pathBuilder()
             .addPath(BezierLine(startPose, endPose))
             .setConstantHeadingInterpolation(startPose.heading)
             .build()
     }
 
-    // -------------------- MANAGING PATH STATES --------------------
+    // --------------------------------------------------------
+
     val autonomousRoutine: Command
         get() = SequentialGroup(
-            FollowPath(startToEnd,true,0.5),
-            Delay(1.0)
+            FollowPath(leave)
         )
-
-
-    //------------------------------------
-
-    /*
-    fun autonomousPathUpdate() {
-        when (pathState) {
-            0 -> {
-                FollowPath(startToEnd, true, 0.5)
-                setPathState(-1)
-            }
-
-        }
-    }
-
-
-    fun setPathState(pState: Int) {
-        pathState = pState
-        pathTimer.resetTimer()
-    }
-
-    */
 
 
     // -------------------- INIT AND LOOP METHODS --------------------
 
     override fun onInit() {
-        /*
-        pathTimer = Timer()
-        opModeTimer = Timer()
-        opModeTimer.resetTimer()
-
-        follower = Constants.createFollower(hardwareMap)
-        buildPaths()
-        follower.setStartingPose(startPose)
-         */
-
         //follower = Follower(hardwareMap, FConstants::class.java, LConstants::class.java)
-        follower.setStartingPose(startPose)
+        //follower.setStartingPose(startPose)
         buildPaths()
     }
-
-
 
     override fun onStartButtonPressed() {
         //opModeTimer.resetTimer()

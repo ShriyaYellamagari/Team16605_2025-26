@@ -1,29 +1,39 @@
 package org.firstinspires.ftc.teamcode.pedroPathing
 
 import com.pedropathing.follower.Follower
-import com.pedropathing.geometry.BezierCurve
 import com.pedropathing.geometry.BezierLine
-import com.pedropathing.geometry.Pose
 import com.pedropathing.paths.PathChain
 import com.pedropathing.util.Timer
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous
 import com.qualcomm.robotcore.eventloop.opmode.OpMode
+import dev.nextftc.core.commands.Command
+import dev.nextftc.core.commands.delays.Delay
+import dev.nextftc.core.commands.groups.ParallelGroup
+import dev.nextftc.core.commands.groups.SequentialGroup
 import dev.nextftc.core.components.BindingsComponent
 import dev.nextftc.core.components.SubsystemComponent
+import dev.nextftc.extensions.pedro.FollowPath
 import dev.nextftc.extensions.pedro.PedroComponent
 import dev.nextftc.ftc.NextFTCOpMode
 import dev.nextftc.ftc.components.BulkReadComponent
+import dev.nextftc.hardware.controllable.RunToVelocity
 import org.firstinspires.ftc.teamcode.subsystems.Intake
 import org.firstinspires.ftc.teamcode.subsystems.Outtake
-import org.firstinspires.ftc.vision.VisionPortal
-import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor
+import org.firstinspires.ftc.teamcode.subsystems.Shooter
 
-@Autonomous(name = "B1_pickup2", group = "Autonomous")
-class B1_pickup2: OpMode() {
+
+@Autonomous(name = "B1_pickup2")
+class B1_pickup2 : NextFTCOpMode() {
+
+    init {
+        addComponents(
+            PedroComponent(Constants::createFollower),
+            SubsystemComponent(Intake, Shooter),
+            BulkReadComponent
+        )
+    }
 
     private lateinit var follower: Follower
-    private lateinit var opModeTimer: Timer
-    private lateinit var pathTimer: Timer
     private var pathState: Int = 0
 
 
@@ -32,117 +42,123 @@ class B1_pickup2: OpMode() {
     private val shootPose = Poses.B1_shoot
     private val tape1Pose = Poses.B1_tape1
     private val pickup1Pose = Poses.B1_pickup1
+    private val tape2Pose = Poses.B1_tape2
+    private val pickup2Pose = Poses.B1_pickup2
+    private val gateAlignPose = Poses.gateAlign
+    private val gatePushPose = Poses.gatePush
     private val endPose = Poses.B1_end
 
     // -------------------- PATH INITIALIZING --------------------
-    private var startShoot: PathChain? = null
+    private lateinit var shootPreload: PathChain
+    private lateinit var tape1: PathChain
+    private lateinit var pickup1: PathChain
+    private lateinit var shootPickup1: PathChain
 
-    private var pickup1: PathChain? = null
+    private lateinit var tape2: PathChain
+    private lateinit var pickup2: PathChain
+    private lateinit var gate: PathChain
 
-    private var shootPickup1 : PathChain? = null
-
-    private var shootToEnd: PathChain? = null
+    private lateinit var shootPickup2: PathChain
+    private lateinit var leave: PathChain
 
 
     fun buildPaths() {
-        startShoot = follower.pathBuilder()
-            .addPath(BezierLine(startPose, shootPose))
+        shootPreload = follower.pathBuilder()
+            .addPath(BezierLine(startPose,shootPose))
             .setLinearHeadingInterpolation(startPose.heading,shootPose.heading)
-            .setVelocityConstraint(2.0)
-            .setHeadingConstraint(Math.toRadians(3.0))
+            .build()
+
+        tape1 = follower.pathBuilder()
+            .addPath(BezierLine(shootPose,tape1Pose))
+            .setLinearHeadingInterpolation(shootPose.heading,tape1Pose.heading)
             .build()
 
         pickup1 = follower.pathBuilder()
-            .addPath(BezierLine(shootPose, tape1Pose))
-            .setLinearHeadingInterpolation(shootPose.heading, tape1Pose.heading)
-            .addPath(BezierLine(tape1Pose, pickup1Pose))
-            .setConstantHeadingInterpolation(pickup1Pose.heading)
+            .addPath(BezierLine(tape1Pose,pickup1Pose))
+            .setConstantHeadingInterpolation(tape1Pose.heading)
             .build()
 
         shootPickup1 = follower.pathBuilder()
-            .addPath(BezierCurve(
-                pickup1Pose,
-                Pose(50.0, 54.0, 0.0),  // CONTROL POINT - CHANGE HEADING
-                shootPose
-            ))
-            .setLinearHeadingInterpolation(pickup1Pose.heading, shootPose.heading)
-            .setVelocityConstraint(2.0)
-            .setHeadingConstraint(Math.toRadians(3.0))
+            .addPath(BezierLine(pickup1Pose,shootPose))
+            .setLinearHeadingInterpolation(pickup1Pose.heading,shootPose.heading)
             .build()
 
-        shootToEnd = follower.pathBuilder()
+        tape2 = follower.pathBuilder()
+            .addPath(BezierLine(shootPose,tape2Pose))
+            .setLinearHeadingInterpolation(shootPose.heading,tape2Pose.heading)
+            .build()
+
+        pickup2 = follower.pathBuilder()
+            .addPath(BezierLine(tape2Pose,pickup2Pose))
+            .setConstantHeadingInterpolation(tape2Pose.heading)
+            .build()
+
+        gate = follower.pathBuilder()
+            .addPath(BezierLine(pickup2Pose,gateAlignPose))
+            .setConstantHeadingInterpolation(pickup2Pose.heading)
+            .setTranslationalConstraint(0.0)
+
+            .addPath(BezierLine(gateAlignPose,gatePushPose))
+            .setConstantHeadingInterpolation(gateAlignPose.heading)
+            //.setTranslationalConstraint(0.0)
+
+            .build()
+
+        shootPickup2 = follower.pathBuilder()
+            .addPath(BezierLine(gatePushPose,shootPose))
+            .setLinearHeadingInterpolation(gatePushPose.heading,shootPose.heading)
+            .build()
+
+        leave = follower.pathBuilder()
             .addPath(BezierLine(shootPose, endPose))
-            .setLinearHeadingInterpolation(shootPose.heading, endPose.heading)
+            .setLinearHeadingInterpolation(shootPose.heading,endPose.heading)
             .build()
     }
 
+    // --------------------------------------------------------
 
-    // -------------------- MANAGING PATH STATES --------------------
+    val autonomousRoutine: Command
+        get() = SequentialGroup(
+            FollowPath(shootPreload,true),
+            RunToVelocity(Shooter.controller, 5000.0),
 
-    fun autonomousPathUpdate() {
-        when (pathState) {
-            0 -> {
-                follower.followPath(startShoot)
-                setPathState(1)
-            }
-            1 ->
-                if (!follower.isBusy()) {
+            FollowPath(tape1,true),
 
-                    follower.followPath(pickup1, true)
-                    setPathState(2)
-                }
-            2 ->
-                if (!follower.isBusy()) {
-                    follower.followPath(shootPickup1, true)
-                    setPathState(3)
-                }
-            3 ->
-                if (!follower.isBusy()) {
-                    follower.followPath(shootToEnd, true)
-                    setPathState(4)
-                }
-            4 ->
-                if (!follower.isBusy()) {
-                    setPathState(-1)
-                }
+            ParallelGroup(
+                FollowPath(pickup1, true, 0.7),
+                Intake.intakeOn
+            ),
 
+            FollowPath(shootPickup1,true),
+            RunToVelocity(Shooter.controller, 5000.0),
 
-        }
-    }
+            FollowPath(tape2,true),
 
-    /** These change the states of the paths and actions. It will also reset the timers of the individual switches  */
-    fun setPathState(pState: Int) {
-        pathState = pState
-        pathTimer.resetTimer()
-    }
+            ParallelGroup(
+                FollowPath(pickup2, true, 0.7),
+                Intake.intakeOn
+            ),
 
+            FollowPath(gate,true),
+            Delay(0.5),
+
+            FollowPath(shootPickup2,true),
+            RunToVelocity(Shooter.controller, 5000.0),
+
+            FollowPath(leave,true)
+        )
 
     // -------------------- INIT AND LOOP METHODS --------------------
 
-    override fun init() {
-        pathTimer = Timer()
-        opModeTimer = Timer()
-        opModeTimer.resetTimer()
-
-        follower = Constants.createFollower(hardwareMap)
+    override fun onInit() {
         buildPaths()
-        follower.setStartingPose(startPose)
-
-        // TODO add in any other init mechanisms
     }
 
-
-    override fun start() {
-        opModeTimer.resetTimer()
-        setPathState(0)
+    override fun onStartButtonPressed() {
+        autonomousRoutine()
     }
 
-    override fun loop() {
-        // These loop the movements of the robot, MUST be called continuously in order to work
-        follower.update()
-        autonomousPathUpdate()
-
-        // Feedback to Driver Hub for debugging
+    override fun onUpdate() {
         telemetry.addData("path state", pathState)
         telemetry.addData("x", follower.getPose().getX())
         telemetry.addData("y", follower.getPose().getY())

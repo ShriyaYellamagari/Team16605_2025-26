@@ -18,15 +18,18 @@ import dev.nextftc.hardware.powerable.SetPower
 import org.apache.commons.math3.analysis.interpolation.SplineInterpolator
 import org.firstinspires.ftc.teamcode.subsystems.Shooter.kVGuess
 import kotlin.math.abs
+import android.util.Log
+
 
 @Configurable
 object Shooter : Subsystem {
 
 
-    val leadMotor = VoltageCompensatingMotor(MotorEx("motor1"))
-    val folowerMotor = VoltageCompensatingMotor(MotorEx("motor2").reversed())
+    val leadMotor = MotorEx("motor1").brakeMode()
 
-    val shooter = MotorGroup(leadMotor, folowerMotor)
+    val folowerMotor = MotorEx("motor2").brakeMode().reversed()
+
+    val shooter = VoltageCompensatingMotor(MotorGroup(leadMotor, folowerMotor))
 
 
     val gear = 1.0 //3.61 * 5.23
@@ -35,14 +38,12 @@ object Shooter : Subsystem {
     val kVGuess = (12/nom)*(1/(rpm/gear)) // v*min/rot
 
     @JvmField
-    var PID = PIDCoefficients(0.0) // TODO: Make it oscillate around the target vel
+    var PID = PIDCoefficients(0.0025) // TODO: Make it oscillate around the target vel
     // Increase if recover after shooting is too slow. Decrease of overshoots the recovery.
 
     @JvmField
-    var FeedForward = BasicFeedforwardParameters(kV = kVGuess, kS = 0.0) //kv = 0.003125.. ks = 0.01
+    var FeedForward = BasicFeedforwardParameters(kV = 0.000188, kS = 0.07) //kv = 0.000188... ks = 0.07, kp = 0.0025
 
-    // ks is lowest value before spinning
-    // kv is value to maintain target speed
 
     var controller = controlSystem {
         velPid(PID).basicFF(FeedForward)
@@ -50,14 +51,16 @@ object Shooter : Subsystem {
 
 
     override fun periodic() {
-        /*if(abs(controller.goal.velocity-0.0)<1e-4)
+        if(abs(controller.goal.velocity-0.0)<1e-4)
             shooter.power = 0.0
-        else*/
-        shooter.power = controller.calculate(KineticState(velocity = shooter.velocity*60/(28*gear)))
-        controller = controlSystem {
+        else
+            shooter.power = controller.calculate(KineticState(velocity = shooter.velocity*60/(28*gear)))
+        /*controller = controlSystem {
             velPid(PID).basicFF(FeedForward)
-        }
+        }*/
+        Log.d("Controller Goal", controller.goal.velocity.toString())
     }
+
 
     //TODO: dist (in) to vel (rpm)
     val dist = mapOf(
@@ -67,7 +70,7 @@ object Shooter : Subsystem {
     val interp = SplineInterpolator()
 
     //val vel = interp.interpolate(dist.keys.toDoubleArray(),
-       // dist.values.toDoubleArray())
+    // dist.values.toDoubleArray())
 
     //val shootDist = {targetDist: Double -> RunToVelocity(controller, vel.value(targetDist), 5.0) }
 }

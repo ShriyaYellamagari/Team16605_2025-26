@@ -24,6 +24,7 @@ class ShooterTuner : NextFTCOpMode() {
     init {
         addComponents(
             SubsystemComponent(Shooter),
+            PedroComponent(Constants::createFollower),
             FateComponent,
             BulkReadComponent,
             BindingsComponent
@@ -35,7 +36,7 @@ class ShooterTuner : NextFTCOpMode() {
 
     companion object{
         @JvmField
-        var targetVel = 5000.0 //250.0
+        var targetVel = 2000.0 //250.0
     }
 
     //val velChannel = FateComponent.registerPublisher("Flywheel Velocity", Double::class, Shooter.shooter::velocity)
@@ -43,8 +44,8 @@ class ShooterTuner : NextFTCOpMode() {
 
     override fun onUpdate() {
         Shooter.controller.goal = KineticState(velocity=targetVel)
-        joinedTelemetry.addData("Power", Shooter.shooter.power)
-        joinedTelemetry.addData("Raw Power", Shooter.leadMotor.power)
+        joinedTelemetry.addData("Power", Shooter.leadMotor.power)
+        joinedTelemetry.addData("Raw Power", Shooter.shooter.power)
         joinedTelemetry.addData("TimeStamp", System.nanoTime())
         joinedTelemetry.addData("Velocity", Shooter.shooter.velocity*60/(28*gear))
         joinedTelemetry.addData("Target", targetVel)
