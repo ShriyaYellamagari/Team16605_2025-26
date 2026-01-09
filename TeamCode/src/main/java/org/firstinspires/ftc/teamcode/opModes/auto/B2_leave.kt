@@ -18,8 +18,8 @@ import org.firstinspires.ftc.teamcode.subsystems.Intake
 import org.firstinspires.ftc.teamcode.subsystems.Shooter
 
 
-@Autonomous(name = "B2_basic")
-class B2_basic : NextFTCOpMode() {
+@Autonomous(name = "B2_leave")
+class B2_leave : NextFTCOpMode() {
 
     init {
         addComponents(

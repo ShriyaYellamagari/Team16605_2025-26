@@ -77,7 +77,6 @@ class B1_shoot1 : NextFTCOpMode() {
         autonomousRoutine()
     }
 
-
     override fun onUpdate() {
         super.onUpdate()
         telemetry.addData("x", follower.pose.x)

@@ -101,7 +101,7 @@ class TeleOp : NextFTCOpMode() {
         }
 
         gamepad1back
-            .whenBecomesTrue(RunToVelocity(Shooter.controller, 0.0))
+            .whenBecomesTrue { Shooter.controller.goal = KineticState(velocity = 0.0) }
 
         //--------- INTAKE -----------
 

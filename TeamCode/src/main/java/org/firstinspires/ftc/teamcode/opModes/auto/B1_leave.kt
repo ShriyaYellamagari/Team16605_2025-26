@@ -44,6 +44,7 @@ class B1_leave : NextFTCOpMode() {
         leave = follower.pathBuilder()
             .addPath(BezierLine(startPose, endPose))
             .setConstantHeadingInterpolation(startPose.heading)
+            //.setTranslationalConstraint()
             .build()
     }
 
