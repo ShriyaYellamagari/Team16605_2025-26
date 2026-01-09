@@ -1,6 +1,14 @@
 package org.firstinspires.ftc.teamcode.pedroPathing
+import com.pedropathing.ftc.InvertedFTCCoordinates
+import com.pedropathing.ftc.PoseConverter
+import com.pedropathing.geometry.PedroCoordinates
 import com.pedropathing.geometry.Pose
-import com.pedropathing.paths.PathChain
+import dev.nextftc.core.units.Angle
+import dev.nextftc.core.units.rad
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit
+import org.firstinspires.ftc.robotcore.external.navigation.Pose2D
+import kotlin.math.atan2
 
 object Poses {
 
@@ -25,5 +33,23 @@ object Poses {
     val B2_tape2 = Pose(45.0, 60.0, Math.toRadians(180.0))
     val B2_pickup2 = Pose(22.0, 60.0, Math.toRadians(180.0))
     val B2_end = Pose(18.0, 103.0, Math.toRadians(-90.0))
+
+
+    val B1_startEdge = Pose(42.5, 8.6, Math.toRadians(90.0))
+    val B1_endEdge = Pose(37.0, 8.6, Math.toRadians(90.0))
+    val B2_startEdge = Pose(15.0, 111.5, Math.toRadians(90.0))
+    val B2_endEdge = Pose(18.0, 104.0, Math.toRadians(90.0))
+
+    val B_goal = PoseConverter.pose2DToPose(Pose2D(DistanceUnit.INCH, (-58.3727f).toDouble(),
+        (-55.6425f).toDouble(),
+        AngleUnit.RADIANS, 0.0), InvertedFTCCoordinates.INSTANCE).getAsCoordinateSystem(
+        PedroCoordinates.INSTANCE)
+
+
+    fun getAngleBlue(currentPose: Pose): Angle {
+        return atan2(B_goal.y-currentPose.pose.x, B_goal.x-currentPose.pose.x).rad
+    }
+
+
 
 }

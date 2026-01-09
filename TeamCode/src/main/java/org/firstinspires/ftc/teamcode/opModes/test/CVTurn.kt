@@ -1,9 +1,8 @@
-package org.firstinspires.ftc.teamcode.OpModes
+package org.firstinspires.ftc.teamcode.opModes.test
 
 
 import android.util.Log
 import android.util.Size
-import com.pedropathing.follower.Follower
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous
 import dev.nextftc.core.commands.Command
 import dev.nextftc.core.commands.delays.WaitUntil
@@ -19,7 +18,6 @@ import org.firstinspires.ftc.teamcode.pedroPathing.Constants
 import org.firstinspires.ftc.vision.VisionPortal
 import org.firstinspires.ftc.vision.apriltag.AprilTagDetection
 import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor
-import kotlin.time.Instant
 
 
 @Autonomous(name = "CVTurn")

@@ -1,28 +1,25 @@
-package org.firstinspires.ftc.teamcode.pedroPathing
+package org.firstinspires.ftc.teamcode.opModes.auto
 
 import com.pedropathing.follower.Follower
 import com.pedropathing.geometry.BezierLine
 import com.pedropathing.paths.PathChain
 import com.pedropathing.util.Timer
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous
-import com.qualcomm.robotcore.eventloop.opmode.OpMode
 import dev.nextftc.core.commands.Command
-import dev.nextftc.core.commands.delays.Delay
 import dev.nextftc.core.commands.groups.SequentialGroup
-import dev.nextftc.core.components.BindingsComponent
 import dev.nextftc.core.components.SubsystemComponent
 import dev.nextftc.extensions.pedro.FollowPath
 import dev.nextftc.extensions.pedro.PedroComponent
 import dev.nextftc.ftc.NextFTCOpMode
 import dev.nextftc.ftc.components.BulkReadComponent
-import dev.nextftc.hardware.controllable.RunToVelocity
+import org.firstinspires.ftc.teamcode.pedroPathing.Constants
+import org.firstinspires.ftc.teamcode.pedroPathing.Poses
 import org.firstinspires.ftc.teamcode.subsystems.Intake
-import org.firstinspires.ftc.teamcode.subsystems.Outtake
 import org.firstinspires.ftc.teamcode.subsystems.Shooter
 
 
-@Autonomous(name = "B1_leave")
-class B1_leave : NextFTCOpMode() {
+@Autonomous(name = "B2_basic")
+class B2_basic : NextFTCOpMode() {
 
     init {
         addComponents(
@@ -39,8 +36,8 @@ class B1_leave : NextFTCOpMode() {
 
 
     // -------------------- INITIALIZING POSES --------------------
-    private val startPose = Poses.B1_start
-    private val endPose = Poses.B1_end
+    private val startPose = Poses.B2_startEdge
+    private val endPose = Poses.B2_endEdge
 
     // -------------------- PATH INITIALIZING --------------------
     private lateinit var leave: PathChain
@@ -63,28 +60,23 @@ class B1_leave : NextFTCOpMode() {
     // -------------------- INIT AND LOOP METHODS --------------------
 
     override fun onInit() {
-        //follower = Follower(hardwareMap, FConstants::class.java, LConstants::class.java)
-        //follower.setStartingPose(startPose)
+        follower = PedroComponent.follower
+        follower.setStartingPose(startPose)
         buildPaths()
     }
 
     override fun onStartButtonPressed() {
-        //opModeTimer.resetTimer()
-        //setPathState(0)
-
         autonomousRoutine()
     }
 
-    override fun onUpdate() {
-        // These loop the movements of the robot, MUST be called continuously in order to work
-        //follower.update()
-        //autonomousPathUpdate()
 
-        // Feedback to Driver Hub for debugging
+    override fun onUpdate() {
+        super.onUpdate()
         telemetry.addData("path state", pathState)
-        telemetry.addData("x", follower.getPose().getX())
-        telemetry.addData("y", follower.getPose().getY())
-        telemetry.addData("heading", follower.getPose().getHeading())
+        telemetry.addData("x", follower.pose.x)
+        telemetry.addData("y", follower.pose.y)
+        telemetry.addData("heading", follower.pose.heading)
         telemetry.update()
     }
+
 }

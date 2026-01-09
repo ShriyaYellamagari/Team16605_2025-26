@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.OpModes
+package org.firstinspires.ftc.teamcode.opModes.test
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp
@@ -11,11 +11,6 @@ class shootertest : LinearOpMode(){
         val motor1 = hardwareMap.get(DcMotorEx::class.java, "motor1")
         val motor2 = hardwareMap.get(DcMotorEx::class.java, "motor2")
         val intake = hardwareMap.get(DcMotorEx::class.java, "intake")
-
-        var outtakeOn = false
-        var intakeOn = false
-        var xPressed = false
-        var rightBumperPressed = false
 
 
         waitForStart()

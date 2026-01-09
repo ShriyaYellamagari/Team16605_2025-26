@@ -1,24 +1,22 @@
-package org.firstinspires.ftc.teamcode.pedroPathing
+package org.firstinspires.ftc.teamcode.opModes.auto
 
 import com.pedropathing.follower.Follower
 import com.pedropathing.geometry.BezierLine
 import com.pedropathing.paths.PathChain
-import com.pedropathing.util.Timer
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous
-import com.qualcomm.robotcore.eventloop.opmode.OpMode
 import dev.nextftc.core.commands.Command
 import dev.nextftc.core.commands.delays.Delay
 import dev.nextftc.core.commands.groups.ParallelGroup
 import dev.nextftc.core.commands.groups.SequentialGroup
-import dev.nextftc.core.components.BindingsComponent
 import dev.nextftc.core.components.SubsystemComponent
 import dev.nextftc.extensions.pedro.FollowPath
 import dev.nextftc.extensions.pedro.PedroComponent
 import dev.nextftc.ftc.NextFTCOpMode
 import dev.nextftc.ftc.components.BulkReadComponent
 import dev.nextftc.hardware.controllable.RunToVelocity
+import org.firstinspires.ftc.teamcode.pedroPathing.Constants
+import org.firstinspires.ftc.teamcode.pedroPathing.Poses
 import org.firstinspires.ftc.teamcode.subsystems.Intake
-import org.firstinspires.ftc.teamcode.subsystems.Outtake
 import org.firstinspires.ftc.teamcode.subsystems.Shooter
 
 
@@ -160,9 +158,9 @@ class B2_pickup2 : NextFTCOpMode() {
 
     override fun onUpdate() {
         telemetry.addData("path state", pathState)
-        telemetry.addData("x", follower.getPose().getX())
-        telemetry.addData("y", follower.getPose().getY())
-        telemetry.addData("heading", follower.getPose().getHeading())
+        telemetry.addData("x", follower.pose.x)
+        telemetry.addData("y", follower.pose.y)
+        telemetry.addData("heading", follower.pose.heading)
         telemetry.update()
     }
 }

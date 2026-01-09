@@ -1,23 +1,20 @@
-package org.firstinspires.ftc.teamcode.OpModes
+package org.firstinspires.ftc.teamcode.opModes.test
 
+import android.util.Log
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous
-import com.qualcomm.robotcore.util.ElapsedTime
-import dev.nextftc.bindings.BindingManager
 import dev.nextftc.control.KineticState
 import dev.nextftc.core.commands.Command
 import dev.nextftc.core.commands.delays.Delay
 import dev.nextftc.core.commands.groups.SequentialGroup
-import dev.nextftc.core.commands.utility.InstantCommand
 import dev.nextftc.core.components.SubsystemComponent
 import dev.nextftc.ftc.NextFTCOpMode
-import dev.nextftc.hardware.powerable.SetPower
 import org.firstinspires.ftc.teamcode.subsystems.Shooter
 import dev.nextftc.ftc.components.BulkReadComponent
-import org.firstinspires.ftc.teamcode.subsystems.Intake.intake
+import dev.nextftc.hardware.controllable.RunToVelocity
 
 
 @Autonomous(name = "shooterTest_rpm")
-class shooterTest_rpm : NextFTCOpMode() {
+class ShooterTestRPM : NextFTCOpMode() {
     init {
         addComponents(
             SubsystemComponent(Shooter),
@@ -27,9 +24,13 @@ class shooterTest_rpm : NextFTCOpMode() {
 
     private val autonomousRoutine: Command
         get() = SequentialGroup(
-            InstantCommand { Shooter.controller.goal = KineticState(velocity = 400.0) },
+            /*InstantCommand { Shooter.controller.goal = KineticState(velocity = 400.0) },
             Delay(2.0),
             InstantCommand { Shooter.controller.goal = KineticState(velocity = 0.0) },
+
+             */
+            RunToVelocity(Shooter.controller, 3000.0),
+                    Delay(2.0)
 
             )
 
@@ -42,7 +43,8 @@ class shooterTest_rpm : NextFTCOpMode() {
     }
 
     override fun onUpdate() {
-        telemetry.addData("rpm goal", Shooter.controller.goal)
+        Log.d("rpm goal", Shooter.controller.goal.toString())
+        //telemetry.addData("rpm goal", Shooter.controller.goal)
     }
 
 }

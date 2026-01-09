@@ -19,6 +19,7 @@ import org.apache.commons.math3.analysis.interpolation.SplineInterpolator
 import org.firstinspires.ftc.teamcode.subsystems.Shooter.kVGuess
 import kotlin.math.abs
 import android.util.Log
+import dev.nextftc.core.commands.utility.LambdaCommand
 
 
 @Configurable
@@ -27,15 +28,18 @@ object Shooter : Subsystem {
 
     val leadMotor = MotorEx("motor1").brakeMode()
 
-    val folowerMotor = MotorEx("motor2").brakeMode().reversed()
+    val followerMotor = MotorEx("motor2").brakeMode().reversed()
 
-    val shooter = VoltageCompensatingMotor(MotorGroup(leadMotor, folowerMotor))
+    val shooter = VoltageCompensatingMotor(MotorGroup(leadMotor, followerMotor))
 
 
     val gear = 1.0 //3.61 * 5.23
     val nom = 12.0
     val rpm = 5960.0
     val kVGuess = (12/nom)*(1/(rpm/gear)) // v*min/rot
+
+    var shooterRPM_far = 2500.0
+    var shooterRPM_close = 2105.0
 
     @JvmField
     var PID = PIDCoefficients(0.0025) // TODO: Make it oscillate around the target vel
@@ -49,6 +53,21 @@ object Shooter : Subsystem {
         velPid(PID).basicFF(FeedForward)
     }
 
+    override fun initialize() {
+        controller.goal = KineticState(0.0, 0.0, 0.0)
+    }
+
+
+
+
+    /*fun shooterOn(vel: Double) = LambdaCommand() //sets velocity of the shooter
+        .setStart {
+            controller.goal = KineticState(velocity = vel)
+        }
+        .setIsDone {abs(shooter.velocity - controller.goal.velocity) < 5 } // Returns if the commmand has finished
+        .requires(this)
+        .setInterruptible(true)*/
+
 
     override fun periodic() {
         if(abs(controller.goal.velocity-0.0)<1e-4)
@@ -58,7 +77,8 @@ object Shooter : Subsystem {
         /*controller = controlSystem {
             velPid(PID).basicFF(FeedForward)
         }*/
-        Log.d("Controller Goal", controller.goal.velocity.toString())
+        Log.d("Shooter Goal", controller.goal.velocity.toString())
+        Log.d("Shooter Vel", (shooter.velocity*60.0/(28.0*gear)).toString())
     }
 
 
