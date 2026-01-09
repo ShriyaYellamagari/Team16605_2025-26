@@ -3,7 +3,6 @@ package org.firstinspires.ftc.teamcode.opModes.auto
 import com.pedropathing.follower.Follower
 import com.pedropathing.geometry.BezierLine
 import com.pedropathing.paths.PathChain
-import com.pedropathing.util.Timer
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous
 import dev.nextftc.core.commands.Command
 import dev.nextftc.core.commands.groups.SequentialGroup
@@ -21,8 +20,8 @@ import org.firstinspires.ftc.teamcode.subsystems.Shooter
 import org.firstinspires.ftc.teamcode.subsystems.Shooter.shooterRPM_far
 
 
-@Autonomous(name = "B1_basic")
-class B1_basic : NextFTCOpMode() {
+@Autonomous(name = "B1_shoot1")
+class B1_shoot1 : NextFTCOpMode() {
 
     init {
         addComponents(
@@ -33,22 +32,26 @@ class B1_basic : NextFTCOpMode() {
     }
 
     private lateinit var follower: Follower
-    private lateinit var opModeTimer: Timer
-    private lateinit var pathTimer: Timer
-    private var pathState: Int = 0
-
 
     // -------------------- INITIALIZING POSES --------------------
-    private val startPose = Poses.B1_startEdge
-    private val endPose = Poses.B1_endEdge
+    private val startPose = Poses.B1_start
+    private val shootPose = Poses.B1_shoot
+    private val endPose = Poses.B1_end
 
     // -------------------- PATH INITIALIZING --------------------
+    private lateinit var shootPreload: PathChain
     private lateinit var leave: PathChain
 
     fun buildPaths() {
+
+        shootPreload = follower.pathBuilder()
+            .addPath(BezierLine(startPose,shootPose))
+            .setLinearHeadingInterpolation(startPose.heading,shootPose.heading)
+            .build()
+
         leave = follower.pathBuilder()
-            .addPath(BezierLine(startPose, endPose))
-            .setConstantHeadingInterpolation(startPose.heading)
+            .addPath(BezierLine(shootPose, endPose))
+            .setLinearHeadingInterpolation(shootPose.heading,endPose.heading)
             .build()
     }
 
@@ -57,9 +60,10 @@ class B1_basic : NextFTCOpMode() {
     val autonomousRoutine: Command
         get() = SequentialGroup(
             FollowPath(leave),
-            TurnTo(Poses.getAngleBlue(Poses.B1_endEdge)), // Turns to goal
-            Commands.shootSequence(shooterRPM_far)
-        )
+            TurnTo(Poses.getAngleBlue(Poses.B1_shoot)), // Turns to goal
+            Commands.shootSequence(shooterRPM_far),
+            FollowPath(leave)
+            )
 
     // -------------------- INIT AND LOOP METHODS --------------------
 
@@ -76,11 +80,10 @@ class B1_basic : NextFTCOpMode() {
 
     override fun onUpdate() {
         super.onUpdate()
-        telemetry.addData("path state", pathState)
         telemetry.addData("x", follower.pose.x)
         telemetry.addData("y", follower.pose.y)
         telemetry.addData("heading", follower.pose.heading)
         telemetry.update()
-   }
+    }
 
 }

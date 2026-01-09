@@ -17,8 +17,11 @@ object Intake : Subsystem {
     private const val reversePower = 0.5
 
 
+
     val intakeOn = SetPower(intake, intakePower).requires(this)
     val intakeHalfOn = SetPower(intake, intakeHalf).requires(this)
+
+    val intakeHalfOnTeleOp = SetPower(intake, reversePower).requires(this)
 
     val intakeReverse = SetPower(intake, -intakePower).requires(this)
     val intakeHalfReverse = SetPower(intake, -reversePower).requires(this)

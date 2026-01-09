@@ -12,13 +12,14 @@ import kotlin.math.atan2
 
 object Poses {
 
-    val B1_start = Pose(56.25, 8.5, Math.toRadians(-90.0))
-    val B1_shoot = Pose(55.0, 19.5, Math.toRadians(-70.0))
+    val B1_start = Pose(56.0, 8.6, Math.toRadians(90.0))
+    val B1_shoot = Pose(55.0, 19.5, Math.toRadians(110.0))
     val B1_tape1 = Pose(45.0, 36.0, Math.toRadians(180.0))
     val B1_pickup1 = Pose(20.0, 36.0, Math.toRadians(180.0))
     val B1_tape2 = Pose(45.0, 60.0, Math.toRadians(180.0))
     val B1_pickup2 = Pose(22.0, 60.0, Math.toRadians(180.0))
-    val B1_end = Pose(42.0, 14.0, Math.toRadians(-180.0))
+    val B1_end = Pose(39.0, 11.0, Math.toRadians(180.0))
+
 
 
     val gateAlign = Pose(22.0, 65.0, Math.toRadians(-180.0))
@@ -45,11 +46,13 @@ object Poses {
         AngleUnit.RADIANS, 0.0), InvertedFTCCoordinates.INSTANCE).getAsCoordinateSystem(
         PedroCoordinates.INSTANCE)
 
-
     fun getAngleBlue(currentPose: Pose): Angle {
         return atan2(B_goal.y-currentPose.pose.x, B_goal.x-currentPose.pose.x).rad
     }
 
-
+    val R1_startEdge = Pose(42.5, 8.6, Math.toRadians(90.0))
+    val R1_endEdge = Pose(37.0, 8.6, Math.toRadians(90.0))
+    val R2_startEdge = Pose(15.0, 111.5, Math.toRadians(90.0))
+    val R2_endEdge = Pose(18.0, 104.0, Math.toRadians(90.0))
 
 }

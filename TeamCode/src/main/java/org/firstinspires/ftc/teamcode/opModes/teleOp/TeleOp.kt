@@ -69,12 +69,10 @@ class TeleOp : NextFTCOpMode() {
         )
         driverControlled()
 
-
         gamepad1b
             //.toggleOnBecomesTrue()
             .whenBecomesTrue(Commands.shootSequence(shooterRPM_far) )
            // .whenBecomesFalse (Commands.shootSequenceOff())
-
 
         gamepad1x
             //.toggleOnBecomesTrue()
@@ -94,16 +92,18 @@ class TeleOp : NextFTCOpMode() {
 
         //------ SHOOTER - TRIGGERS (CLOSE) ------
         gamepad1_rightTrigger whenBecomesTrue {
-            shooterRPM_close = shooterRPM_close + 10.0
+            shooterRPM_close += 10.0
             Shooter.controller.goal = KineticState(velocity = shooterRPM_close)
         }
         gamepad1_leftTrigger whenBecomesTrue {
-            shooterRPM_close = shooterRPM_close - 10.0
+            shooterRPM_close -= 10.0
             Shooter.controller.goal = KineticState(velocity = shooterRPM_close)
         }
 
+        gamepad1back
+            .whenBecomesTrue(RunToVelocity(Shooter.controller, 0.0))
 
-        //--------- INTAKE ------------
+        //--------- INTAKE -----------
 
         gamepad1_rightBumper
             .whenBecomesTrue { Intake.intakeOn() }
@@ -111,6 +111,10 @@ class TeleOp : NextFTCOpMode() {
 
         gamepad1_leftBumper
             .whenBecomesTrue { Intake.intakeHalfReverse() }
+            .whenBecomesFalse { Intake.intakeStop() }
+
+        gamepad1a
+            .whenBecomesTrue { Intake.intakeHalfOnTeleOp() }
             .whenBecomesFalse { Intake.intakeStop() }
 
         gamepad1y
@@ -126,6 +130,7 @@ class TeleOp : NextFTCOpMode() {
             Intake.intake.power = (Intake.intake.power - 0.1).coerceAtLeast(0.0)
         }
     }
+
     override fun onInit() {
         Shooter.controller.goal = KineticState(velocity = 0.0)
         elapsedtime = ElapsedTime()
@@ -137,19 +142,13 @@ class TeleOp : NextFTCOpMode() {
 
         BindingManager.update()
         telemetry.addData("Intake Power", Intake.intake.power)
-
-        //telemetry.addData("Outtake Power", outtake.power)
-
         telemetry.addData("shooterRPM_far", shooterRPM_far)
-        //telemetry.addData("shooterRPM close", shooterRPM_close)
+        telemetry.addData("shooterRPM close", shooterRPM_close)
 
-        telemetry.addData("rpm goal", Shooter.controller.goal)
-
-        telemetry.addData("Loop Times", elapsedtime.milliseconds())
-
+        //telemetry.addData("rpm goal", Shooter.controller.goal)
+        //telemetry.addData("Loop Times", elapsedtime.milliseconds())
 
         telemetry.update()
-
         elapsedtime.reset()
 
 
@@ -157,16 +156,6 @@ class TeleOp : NextFTCOpMode() {
 //        telemetry.addData("y", follower.getPose().getY())
 //        telemetry.addData("heading", follower.getPose().getHeading())
 
-        /*
-        Shooter.controller.goal = KineticState(velocity=targetVel)
-        joinedTelemetry.addData("Power", Shooter.shooter.power)
-        joinedTelemetry.addData("Raw Power", Shooter.leadMotor.power)
-        joinedTelemetry.addData("TimeStamp", System.nanoTime())
-        joinedTelemetry.addData("Velocity", Shooter.shooter.velocity*60/(28*gear))
-        joinedTelemetry.addData("Target", targetVel)
-        joinedTelemetry.addData("KV", Shooter.FeedForward.kV)
-        joinedTelemetry.update()
-         */
     }
 
     override fun onStop() {
