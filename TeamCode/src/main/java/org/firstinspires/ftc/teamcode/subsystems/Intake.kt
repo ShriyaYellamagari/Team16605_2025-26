@@ -12,7 +12,7 @@ object Intake : Subsystem {
 
     val intake = MotorEx("intake").reversed()
     var intakePower = 1.0
-    private const val intakeHalf = 0.8
+    private const val intakeHalf = 0.9
 
     private const val reversePower = 0.5
 

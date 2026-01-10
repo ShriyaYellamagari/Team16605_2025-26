@@ -1,7 +1,9 @@
 package org.firstinspires.ftc.teamcode.opModes.teleOp
 
+import ShooterTuner.Companion.targetVel
 import com.bylazar.telemetry.JoinedTelemetry
 import com.bylazar.telemetry.PanelsTelemetry
+import com.pedropathing.follower.Follower
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp
 import com.qualcomm.robotcore.util.ElapsedTime
 import dev.nextftc.bindings.BindingManager
@@ -20,6 +22,7 @@ import org.firstinspires.ftc.teamcode.pedroPathing.Constants
 import org.firstinspires.ftc.teamcode.subsystems.Commands
 import org.firstinspires.ftc.teamcode.subsystems.Intake
 import org.firstinspires.ftc.teamcode.subsystems.Shooter
+import org.firstinspires.ftc.teamcode.subsystems.Shooter.gear
 import org.firstinspires.ftc.teamcode.subsystems.Shooter.shooterRPM_close
 import org.firstinspires.ftc.teamcode.subsystems.Shooter.shooterRPM_far
 
@@ -30,7 +33,6 @@ class TeleOp : NextFTCOpMode() {
         PanelsTelemetry.ftcTelemetry, super.telemetry,
         FlightRecorder
     )
-
     private lateinit var elapsedtime: ElapsedTime
 
     val gamepad1a = button { gamepad1.a }
@@ -47,7 +49,7 @@ class TeleOp : NextFTCOpMode() {
     val resetShooter_far = shooterRPM_far
     val resetShooter_close = shooterRPM_close
 
-    //private lateinit var follower: Follower
+    private lateinit var follower: Follower
 
 
     init {
@@ -61,7 +63,10 @@ class TeleOp : NextFTCOpMode() {
     }
 
 
+
+
     override fun onStartButtonPressed() {
+        BindingManager.update()
         val driverControlled = PedroDriverControlled(
             {-Gamepads.gamepad1.leftStickY.get()*0.8},
             -Gamepads.gamepad1.leftStickX,
@@ -132,14 +137,13 @@ class TeleOp : NextFTCOpMode() {
     }
 
     override fun onInit() {
+        follower = PedroComponent.follower
         Shooter.controller.goal = KineticState(velocity = 0.0)
         elapsedtime = ElapsedTime()
         elapsedtime.reset()
-
     }
 
     override fun onUpdate() {
-
         BindingManager.update()
         telemetry.addData("Intake Power", Intake.intake.power)
         telemetry.addData("shooterRPM_far", shooterRPM_far)
@@ -151,12 +155,15 @@ class TeleOp : NextFTCOpMode() {
         telemetry.update()
         elapsedtime.reset()
 
+        telemetry.addData("x", follower.getPose().getX())
+        telemetry.addData("y", follower.getPose().getY())
+        telemetry.addData("heading", follower.getPose().getHeading())
 
-//        telemetry.addData("x", follower.getPose().getX())
-//        telemetry.addData("y", follower.getPose().getY())
-//        telemetry.addData("heading", follower.getPose().getHeading())
-
+        joinedTelemetry.addData("Velocity", Shooter.shooter.velocity*60/(28*gear))
+        joinedTelemetry.addData("Target", Shooter.controller.goal.velocity)
+        joinedTelemetry.update()
     }
+
 
     override fun onStop() {
         BindingManager.reset()

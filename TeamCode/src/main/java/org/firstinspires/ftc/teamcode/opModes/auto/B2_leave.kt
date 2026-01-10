@@ -30,14 +30,10 @@ class B2_leave : NextFTCOpMode() {
     }
 
     private lateinit var follower: Follower
-    private lateinit var opModeTimer: Timer
-    private lateinit var pathTimer: Timer
-    private var pathState: Int = 0
-
 
     // -------------------- INITIALIZING POSES --------------------
     private val startPose = Poses.B2_startEdge
-    private val endPose = Poses.B2_endEdge
+    private val endPose = Poses.B2_end
 
     // -------------------- PATH INITIALIZING --------------------
     private lateinit var leave: PathChain
@@ -72,7 +68,6 @@ class B2_leave : NextFTCOpMode() {
 
     override fun onUpdate() {
         super.onUpdate()
-        telemetry.addData("path state", pathState)
         telemetry.addData("x", follower.pose.x)
         telemetry.addData("y", follower.pose.y)
         telemetry.addData("heading", follower.pose.heading)

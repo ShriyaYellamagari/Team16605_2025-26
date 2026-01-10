@@ -39,6 +39,8 @@ object Shooter : Subsystem {
     val kVGuess = (12/nom)*(1/(rpm/gear)) // v*min/rot
 
     var shooterRPM_far = 2500.0
+
+    var shooterRPM_farauto = 2250.0
     var shooterRPM_close = 2105.0
 
     @JvmField
