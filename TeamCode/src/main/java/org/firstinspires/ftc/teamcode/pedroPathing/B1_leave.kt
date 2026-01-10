@@ -2,6 +2,8 @@ package org.firstinspires.ftc.teamcode.pedroPathing
 
 import com.pedropathing.follower.Follower
 import com.pedropathing.geometry.BezierLine
+import com.pedropathing.math.MathFunctions
+import com.pedropathing.paths.HeadingInterpolator
 import com.pedropathing.paths.PathChain
 import com.pedropathing.util.Timer
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous
@@ -47,9 +49,15 @@ class B1_leave : NextFTCOpMode() {
     fun buildPaths() {
         leave = follower.pathBuilder()
             .addPath(BezierLine(startPose, endPose))
+            .setHeadingInterpolation { HeadingInterpolator.facingPoint() }
             .setConstantHeadingInterpolation(startPose.heading)
             .build()
     }
+
+    MathFunctions.normalizeAngle(kotlin.math.atan2(
+    y - closestPoint.pose.getY(),
+    x - closestPoint.pose.getX()
+    ))
 
     // --------------------------------------------------------
 
