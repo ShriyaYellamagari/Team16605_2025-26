@@ -19,6 +19,7 @@ import org.apache.commons.math3.analysis.interpolation.SplineInterpolator
 import org.firstinspires.ftc.teamcode.subsystems.Shooter.kVGuess
 import kotlin.math.abs
 import android.util.Log
+import dev.nextftc.extensions.pedro.PedroComponent
 
 
 @Configurable
@@ -29,7 +30,7 @@ object Shooter : Subsystem {
 
     val folowerMotor = MotorEx("motor2").brakeMode().reversed()
 
-    val shooter = VoltageCompensatingMotor(MotorGroup(leadMotor, folowerMotor))
+    val shooter = VoltageCompensatingMotor(MotorGroup(leadMotor, folowerMotor), PedroComponent.follower.drivetrain::getVoltage)
 
 
     val gear = 1.0 //3.61 * 5.23

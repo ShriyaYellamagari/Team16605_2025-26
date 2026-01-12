@@ -25,7 +25,4 @@ object Poses {
     val B2_tape2 = Pose(45.0, 60.0, Math.toRadians(180.0))
     val B2_pickup2 = Pose(22.0, 60.0, Math.toRadians(180.0))
     val B2_end = Pose(18.0, 103.0, Math.toRadians(-90.0))
-
-    val Blue_Goal =
-
 }
