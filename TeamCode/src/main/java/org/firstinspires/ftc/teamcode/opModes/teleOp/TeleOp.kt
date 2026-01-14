@@ -4,6 +4,7 @@ import ShooterTuner.Companion.targetVel
 import com.bylazar.telemetry.JoinedTelemetry
 import com.bylazar.telemetry.PanelsTelemetry
 import com.pedropathing.follower.Follower
+import com.pedropathing.geometry.Pose
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp
 import com.qualcomm.robotcore.util.ElapsedTime
 import dev.nextftc.bindings.BindingManager
@@ -13,12 +14,14 @@ import dev.nextftc.core.components.BindingsComponent
 import dev.nextftc.core.components.SubsystemComponent
 import dev.nextftc.extensions.pedro.PedroComponent
 import dev.nextftc.extensions.pedro.PedroDriverControlled
+import dev.nextftc.extensions.pedro.TurnTo
 import dev.nextftc.ftc.Gamepads
 import dev.nextftc.ftc.NextFTCOpMode
 import dev.nextftc.ftc.components.BulkReadComponent
 import dev.nextftc.hardware.controllable.RunToVelocity
 import gay.zharel.fateweaver.flight.FlightRecorder
 import org.firstinspires.ftc.teamcode.pedroPathing.Constants
+import org.firstinspires.ftc.teamcode.pedroPathing.Poses
 import org.firstinspires.ftc.teamcode.subsystems.Commands
 import org.firstinspires.ftc.teamcode.subsystems.Intake
 import org.firstinspires.ftc.teamcode.subsystems.Shooter
@@ -61,7 +64,6 @@ class TeleOp : NextFTCOpMode() {
             BindingsComponent
         )
     }
-
 
 
 
@@ -126,6 +128,11 @@ class TeleOp : NextFTCOpMode() {
             .whenBecomesTrue { Intake.intakeReverse() }
             .whenBecomesFalse { Intake.intakeStop() }
 
+        gamepad1start
+            .whenBecomesTrue{
+                follower.turnTo(Poses.getAngleBlue(follower.pose))
+            }
+
 
         //------ INTAKE - DPAD U+D (changes power) ------
         Gamepads.gamepad1.dpadUp whenBecomesTrue {
@@ -138,6 +145,7 @@ class TeleOp : NextFTCOpMode() {
 
     override fun onInit() {
         follower = PedroComponent.follower
+        follower.pose = Poses.B1_start
         Shooter.controller.goal = KineticState(velocity = 0.0)
         elapsedtime = ElapsedTime()
         elapsedtime.reset()

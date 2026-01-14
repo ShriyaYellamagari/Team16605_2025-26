@@ -14,6 +14,7 @@ import dev.nextftc.ftc.NextFTCOpMode
 import dev.nextftc.ftc.components.BulkReadComponent
 import org.firstinspires.ftc.teamcode.pedroPathing.Constants
 import org.firstinspires.ftc.teamcode.pedroPathing.Poses
+import org.firstinspires.ftc.teamcode.pedroPathing.Poses.B1_startEdge
 import org.firstinspires.ftc.teamcode.subsystems.Commands
 import org.firstinspires.ftc.teamcode.subsystems.Intake
 import org.firstinspires.ftc.teamcode.subsystems.Shooter
@@ -34,7 +35,7 @@ class B1_leave : NextFTCOpMode() {
     private lateinit var follower: Follower
 
     // -------------------- INITIALIZING POSES --------------------
-    private val startPose = Poses.B1_startEdge
+    private val startPose = B1_startEdge
     private val endPose = Poses.B1_endEdge
 
     // -------------------- PATH INITIALIZING --------------------
