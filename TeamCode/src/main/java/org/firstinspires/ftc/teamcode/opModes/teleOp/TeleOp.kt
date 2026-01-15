@@ -24,6 +24,7 @@ import org.firstinspires.ftc.teamcode.pedroPathing.Constants
 import org.firstinspires.ftc.teamcode.pedroPathing.Poses
 import org.firstinspires.ftc.teamcode.subsystems.Commands
 import org.firstinspires.ftc.teamcode.subsystems.Intake
+import org.firstinspires.ftc.teamcode.subsystems.Intake.intake
 import org.firstinspires.ftc.teamcode.subsystems.Shooter
 import org.firstinspires.ftc.teamcode.subsystems.Shooter.gear
 import org.firstinspires.ftc.teamcode.subsystems.Shooter.shooterRPM_close
@@ -37,6 +38,7 @@ class TeleOp : NextFTCOpMode() {
         FlightRecorder
     )
     private lateinit var elapsedtime: ElapsedTime
+    private lateinit var follower: Follower
 
     val gamepad1a = button { gamepad1.a }
     val gamepad1b = button { gamepad1.b }
@@ -51,9 +53,6 @@ class TeleOp : NextFTCOpMode() {
 
     val resetShooter_far = shooterRPM_far
     val resetShooter_close = shooterRPM_close
-
-    private lateinit var follower: Follower
-
 
     init {
         Shooter.controller.goal = KineticState(velocity = 0.0)
@@ -128,24 +127,34 @@ class TeleOp : NextFTCOpMode() {
             .whenBecomesTrue { Intake.intakeReverse() }
             .whenBecomesFalse { Intake.intakeStop() }
 
+        //Testing turn to goal
         gamepad1start
             .whenBecomesTrue{
                 follower.turnTo(Poses.getAngleBlue(follower.pose))
             }
 
+/*
+        // Shoot from 30 inches away
+        Shooter.shootDist(30.0)
+
+        // Or dynamically calculate distance and shoot
+        val distanceToTarget = calculateDistance() // your distance sensor/vision
+        Shooter.shootDist(distanceToTarget)
+ */
+
 
         //------ INTAKE - DPAD U+D (changes power) ------
         Gamepads.gamepad1.dpadUp whenBecomesTrue {
-            Intake.intake.power = (Intake.intake.power + 0.1).coerceAtMost(1.0)
+            intake.power = (intake.power + 0.1).coerceAtMost(1.0)
         }
         Gamepads.gamepad1.dpadDown whenBecomesTrue {
-            Intake.intake.power = (Intake.intake.power - 0.1).coerceAtLeast(0.0)
+            intake.power = (intake.power - 0.1).coerceAtLeast(0.0)
         }
     }
 
     override fun onInit() {
         follower = PedroComponent.follower
-        follower.pose = Poses.B1_start
+        follower.pose = Poses.B1_startEdge
         Shooter.controller.goal = KineticState(velocity = 0.0)
         elapsedtime = ElapsedTime()
         elapsedtime.reset()
@@ -153,19 +162,21 @@ class TeleOp : NextFTCOpMode() {
 
     override fun onUpdate() {
         BindingManager.update()
-        telemetry.addData("Intake Power", Intake.intake.power)
+        telemetry.addData("Intake Power", intake.power)
         telemetry.addData("shooterRPM_far", shooterRPM_far)
         telemetry.addData("shooterRPM close", shooterRPM_close)
+        telemetry.addLine()
 
         //telemetry.addData("rpm goal", Shooter.controller.goal)
         //telemetry.addData("Loop Times", elapsedtime.milliseconds())
 
-        telemetry.update()
-        elapsedtime.reset()
-
         telemetry.addData("x", follower.getPose().getX())
         telemetry.addData("y", follower.getPose().getY())
         telemetry.addData("heading", follower.getPose().getHeading())
+        telemetry.addLine()
+
+        telemetry.update()
+        elapsedtime.reset()
 
         joinedTelemetry.addData("Velocity", Shooter.shooter.velocity*60/(28*gear))
         joinedTelemetry.addData("Target", Shooter.controller.goal.velocity)

@@ -50,7 +50,6 @@ object Shooter : Subsystem {
     @JvmField
     var FeedForward = BasicFeedforwardParameters(kV = 0.000188, kS = 0.07) //kv = 0.000188... ks = 0.07, kp = 0.0025
 
-
     var controller = controlSystem {
         velPid(PID).basicFF(FeedForward)
     }
@@ -58,17 +57,6 @@ object Shooter : Subsystem {
     override fun initialize() {
         controller.goal = KineticState(0.0, 0.0, 0.0)
     }
-
-
-
-
-    /*fun shooterOn(vel: Double) = LambdaCommand() //sets velocity of the shooter
-        .setStart {
-            controller.goal = KineticState(velocity = vel)
-        }
-        .setIsDone {abs(shooter.velocity - controller.goal.velocity) < 5 } // Returns if the commmand has finished
-        .requires(this)
-        .setInterruptible(true)*/
 
 
     override fun periodic() {
@@ -91,8 +79,19 @@ object Shooter : Subsystem {
     )
     val interp = SplineInterpolator()
 
-    //val vel = interp.interpolate(dist.keys.toDoubleArray(),
-    // dist.values.toDoubleArray())
 
-    //val shootDist = {targetDist: Double -> RunToVelocity(controller, vel.value(targetDist), 5.0) }
+
+    val vel = interp.interpolate(
+        dist.keys.toDoubleArray(),
+        dist.values.toDoubleArray()
+    )
+
+    val shootDist = {targetDist: Double -> RunToVelocity(controller, vel.value(targetDist), 5.0) }
+
+
+
+//    Shooter.shootDist(30.0)
+//    // Or dynamically calculate distance and shoot
+//    val distanceToTarget = calculateDistance() // your distance sensor/vision
+//    Shooter.shootDist(distanceToTarget)
 }

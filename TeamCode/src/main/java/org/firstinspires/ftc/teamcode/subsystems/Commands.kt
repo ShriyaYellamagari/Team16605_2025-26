@@ -14,7 +14,7 @@ object Commands {
     fun shootSequenceOn(vel: Double) = // for use in teleop
         SequentialGroup(
             ParallelDeadlineGroup(Delay(2.0),RunToVelocity(Shooter.controller, vel, tolerance = KineticState(velocity = 30.0))),
-            Intake.intakeHalfOn // al
+            Intake.intakeHalfOn
     )
 
     fun shootSequenceOff() =
@@ -23,7 +23,7 @@ object Commands {
             Intake.intakeStop
             )
 
-    fun shootSequence(vel: Double, time: Double = 4.0) = // for use in auto
+    fun shootSequence(vel: Double, time: Double = 4.0) = // for use in teleop
         SequentialGroup(
             shootSequenceOn(vel),
             Delay(time), // How long to shoot for
