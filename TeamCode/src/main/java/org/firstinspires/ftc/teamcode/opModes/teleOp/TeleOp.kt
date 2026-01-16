@@ -10,8 +10,10 @@ import com.qualcomm.robotcore.util.ElapsedTime
 import dev.nextftc.bindings.BindingManager
 import dev.nextftc.bindings.button
 import dev.nextftc.control.KineticState
+import dev.nextftc.core.commands.utility.InstantCommand
 import dev.nextftc.core.components.BindingsComponent
 import dev.nextftc.core.components.SubsystemComponent
+import dev.nextftc.core.units.rad
 import dev.nextftc.extensions.pedro.PedroComponent
 import dev.nextftc.extensions.pedro.PedroDriverControlled
 import dev.nextftc.extensions.pedro.TurnTo
@@ -127,11 +129,22 @@ class TeleOp : NextFTCOpMode() {
             .whenBecomesTrue { Intake.intakeReverse() }
             .whenBecomesFalse { Intake.intakeStop() }
 
-        //Testing turn to goal
+
+        //val stupidCommand = InstantCommand{}
         gamepad1start
+            .toggleOnBecomesTrue()
             .whenBecomesTrue{
-                follower.turnTo(Poses.getAngleBlue(follower.pose))
+                TurnTo(Poses.getAngleBlue(follower.pose).rad).schedule()
             }
+            .whenBecomesFalse{
+                follower.breakFollowing()
+                follower.startTeleopDrive(true)
+            }
+
+        /*.whenBecomesTrue{
+            //follower.turnTo(Poses.getAngleBlue(follower.pose))
+            follower.turnTo(Poses.getAngleBlue(follower.pose))
+        }*/
 
 /*
         // Shoot from 30 inches away

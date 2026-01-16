@@ -42,14 +42,12 @@ object Poses {
     val B2_tape2 = Pose(45.0, 60.0, Math.toRadians(180.0))
     val B2_pickup2 = Pose(22.0, 60.0, Math.toRadians(180.0))
     val B2_end = Pose(18.0, 103.0, Math.toRadians(90.0))
+
     val blueGOAL = Pose(14.0, 127.0)
     val redGOAL = Pose(130.0, 127.0)
-
-
     fun getAngleBlue(currentPose: Pose): Double {
         return atan2( blueGOAL.y-currentPose.pose.y, blueGOAL.x-currentPose.pose.x)
     }
-
     fun getAngleRed(currentPose: Pose): Double {
         return atan2( redGOAL.y-currentPose.pose.y, redGOAL.x-currentPose.pose.x)
     }

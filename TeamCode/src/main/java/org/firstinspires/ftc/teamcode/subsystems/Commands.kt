@@ -8,7 +8,10 @@ import dev.nextftc.core.commands.groups.ParallelGroup
 import dev.nextftc.core.commands.groups.ParallelRaceGroup
 import dev.nextftc.core.commands.groups.SequentialGroup
 import dev.nextftc.core.commands.utility.InstantCommand
+import dev.nextftc.core.units.rad
+import dev.nextftc.extensions.pedro.TurnTo
 import dev.nextftc.hardware.controllable.RunToVelocity
+import org.firstinspires.ftc.teamcode.pedroPathing.Poses
 
 object Commands {
     fun shootSequenceOn(vel: Double) = // for use in teleop
@@ -42,6 +45,11 @@ object Commands {
             Delay(time), // How long to shoot for
             shootSequenceOffAuto()
         )
+
+    /*fun autoTurn(heading: () -> Double) = // for use in auto
+        SequentialGroup(
+            InstantCommand{ TurnTo(Poses.getAngleBlue(heading.invoke()).rad).schedule()}
+        )*/
 }
 
 

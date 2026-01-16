@@ -80,7 +80,7 @@ object Shooter : Subsystem {
     val interp = SplineInterpolator()
 
 
-
+/*
     val vel = interp.interpolate(
         dist.keys.toDoubleArray(),
         dist.values.toDoubleArray()
@@ -89,6 +89,8 @@ object Shooter : Subsystem {
     val shootDist = {targetDist: Double -> RunToVelocity(controller, vel.value(targetDist), 5.0) }
 
 
+
+ */
 
 //    Shooter.shootDist(30.0)
 //    // Or dynamically calculate distance and shoot
