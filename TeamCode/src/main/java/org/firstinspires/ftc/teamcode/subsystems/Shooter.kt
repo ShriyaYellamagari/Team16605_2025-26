@@ -1,28 +1,19 @@
 package org.firstinspires.ftc.teamcode.subsystems
 
+import android.util.Log
 import com.bylazar.configurables.annotations.Configurable
 import dev.nextftc.control.KineticState
 import dev.nextftc.control.builder.controlSystem
 import dev.nextftc.control.feedback.PIDCoefficients
-import dev.nextftc.control.feedforward.BasicFeedforward
 import dev.nextftc.control.feedforward.BasicFeedforwardParameters
-import dev.nextftc.core.commands.groups.ParallelGroup
 import dev.nextftc.core.subsystems.Subsystem
-import dev.nextftc.functionalInterfaces.ConfiguratorMarker
+import dev.nextftc.extensions.pedro.PedroComponent
 import dev.nextftc.hardware.controllable.MotorGroup
 import dev.nextftc.hardware.controllable.RunToVelocity
 import dev.nextftc.hardware.impl.MotorEx
 import dev.nextftc.hardware.impl.VoltageCompensatingMotor
-import dev.nextftc.hardware.powerable.PowerableGroup
-import dev.nextftc.hardware.powerable.SetPower
 import org.apache.commons.math3.analysis.interpolation.SplineInterpolator
-import org.firstinspires.ftc.teamcode.subsystems.Shooter.kVGuess
 import kotlin.math.abs
-import android.util.Log
-import dev.nextftc.core.commands.groups.SequentialGroup
-import dev.nextftc.core.commands.utility.InstantCommand
-import dev.nextftc.core.commands.utility.LambdaCommand
-import dev.nextftc.extensions.pedro.PedroComponent
 
 
 @Configurable
@@ -33,7 +24,7 @@ object Shooter : Subsystem {
 
     val followerMotor = MotorEx("motor2").brakeMode().reversed()
 
-    val shooter = VoltageCompensatingMotor(MotorGroup(leadMotor, followerMotor), PedroComponent.follower.drivetrain::getVoltage)
+    lateinit var shooter: VoltageCompensatingMotor
 
 
     val gear = 1.0 //3.61 * 5.23
@@ -57,6 +48,7 @@ object Shooter : Subsystem {
 
     override fun initialize() {
         controller.goal = KineticState(0.0, 0.0, 0.0)
+        shooter = VoltageCompensatingMotor(MotorGroup(leadMotor, followerMotor), PedroComponent.follower.drivetrain::getVoltage)
     }
 
 
@@ -79,16 +71,12 @@ object Shooter : Subsystem {
         //close triangle
         55.41401712241588 to 2120.0,
         55.51166746358164 to 2120.0,
-       // 57.341905446012404 to 2120.0,
         57.35398428964198 to 2121.0,
-       // 59.59258018713158 to 2123.0,
         59.797773953381416 to 2123.0,
         61.7740110464184 to 2124.0,
-        //63.612405303125826 to 2124.0,
         63.621340951130215 to 2124.0,
         66.27877734919471 to 2124.0,
         66.43491717070643 to 2124.0,
-        //66.50644644160147 to 2124.0,
         66.54665727471027 to 2124.0,
         68.27821828335122 to 2108.0,
         73.66955975105805 to 2110.0,
@@ -96,10 +84,8 @@ object Shooter : Subsystem {
         77.26500530204068 to 2107.0,
         79.20787819750717 to 2107.0,
         82.23625623844467 to 2101.0,
-
-
-        //far triangle
-        //124.57637320045204 to
+        84.59205558477981 to 2101.0,
+        86.55309302558764 to 2101.0,
     )
 
     val interp = SplineInterpolator()
@@ -118,11 +104,12 @@ object Shooter : Subsystem {
             vel.value(targetDist)
         }
         else if(targetDist<=dist.keys.elementAt(0)){
-            1900.0
+            0.0
         }
         else{
             2400.0
         }*/
+
         shooterRPM
 
         , 30.0)

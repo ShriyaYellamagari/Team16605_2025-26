@@ -1,12 +1,15 @@
 package org.firstinspires.ftc.teamcode.opModes.teleOp
 
 import android.util.Log
+import com.bylazar.configurables.annotations.Configurable
+import com.bylazar.field.PanelsField
+import com.bylazar.field.Style
 import com.bylazar.telemetry.JoinedTelemetry
 import com.bylazar.telemetry.PanelsTelemetry
 import com.pedropathing.follower.Follower
-import com.pedropathing.geometry.Pose
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp
 import com.qualcomm.robotcore.util.ElapsedTime
+import com.qualcomm.robotcore.util.MovingStatistics
 import dev.nextftc.bindings.BindingManager
 import dev.nextftc.bindings.button
 import dev.nextftc.control.KineticState
@@ -19,7 +22,6 @@ import dev.nextftc.extensions.pedro.TurnTo
 import dev.nextftc.ftc.Gamepads
 import dev.nextftc.ftc.NextFTCOpMode
 import dev.nextftc.ftc.components.BulkReadComponent
-import gay.zharel.fateweaver.flight.FlightRecorder
 import org.firstinspires.ftc.teamcode.pedroPathing.Constants
 import org.firstinspires.ftc.teamcode.pedroPathing.Poses
 import org.firstinspires.ftc.teamcode.subsystems.Commands
@@ -30,11 +32,14 @@ import org.firstinspires.ftc.teamcode.subsystems.Shooter.gear
 import org.firstinspires.ftc.teamcode.subsystems.Shooter.shooterRPM
 
 @TeleOp(name = "TeleOpBlue")
+@Configurable
 open class TeleOpBlue : NextFTCOpMode() {
+
+    val panelsField = PanelsField.field
 
     val joinedTelemetry = JoinedTelemetry(
         PanelsTelemetry.ftcTelemetry, super.telemetry,
-        FlightRecorder
+        //FlightRecorder
     )
 
     private lateinit var elapsedtime: ElapsedTime
@@ -53,6 +58,7 @@ open class TeleOpBlue : NextFTCOpMode() {
 
     open val goalPos = Poses.blueGOAL
 
+    val stats = MovingStatistics(100)
 
     init {
         Shooter.controller.goal = KineticState(velocity = 0.0)
@@ -62,11 +68,20 @@ open class TeleOpBlue : NextFTCOpMode() {
             BulkReadComponent,
             BindingsComponent
         )
+        panelsField.setOffsets(PanelsField.presets.PEDRO_PATHING)
+        panelsField.update()
     }
+
+    var loop = 0
 
 
     override fun onStartButtonPressed() {
+        /*if(loop==0){
+            loop++
+            return
+        }*/
         BindingManager.update()
+
         val driverControlled = PedroDriverControlled(
             {-Gamepads.gamepad1.leftStickY.get()*0.8},
             -Gamepads.gamepad1.leftStickX,
@@ -154,21 +169,40 @@ open class TeleOpBlue : NextFTCOpMode() {
         joinedTelemetry.addData("shooterRPM", shooterRPM)
         joinedTelemetry.addLine()
 
-        //joinedTelemetry.addData("rpm goal", Shooter.controller.goal)
-        joinedTelemetry.addData("Loop Times", elapsedtime.milliseconds())
+        stats.add(elapsedtime.milliseconds())
 
+        //joinedTelemetry.addData("rpm goal", Shooter.controller.goal)
         joinedTelemetry.addData("x", follower.pose.x)
         joinedTelemetry.addData("y", follower.pose.y)
         joinedTelemetry.addData("heading", follower.pose.heading)
         joinedTelemetry.addData("distance", follower.pose.distanceFrom(goalPos))
         Log.d("Distance", follower.pose.distanceFrom(goalPos).toString())
-        Log.d("Loop Time", elapsedtime.milliseconds().toString())
+        Log.d("Loop Time", stats.mean.toString())
         joinedTelemetry.addLine()
         elapsedtime.reset()
 
         joinedTelemetry.addData("Velocity", Shooter.shooter.velocity*60/(28*gear))
         joinedTelemetry.addData("Target", Shooter.controller.goal.velocity)
         joinedTelemetry.update()
+
+        panelsField.moveCursor(follower.pose.x, follower.pose.y)
+        panelsField.circle(10.0)
+
+        val v = follower.pose.headingAsUnitVector
+        v.magnitude = v.magnitude * 10.0
+        val x1 = follower.pose.x + v.xComponent / 2
+        val y1 = follower.pose.y + v.yComponent / 2
+        val x2 = follower.pose.x + v.xComponent
+        val y2 = follower.pose.y + v.yComponent
+
+        panelsField.setStyle(
+            Style(
+                "", "#3F51B5", 0.75
+            ))
+        panelsField.moveCursor(x1, y1)
+        panelsField.line(x2, y2)
+
+        panelsField.update()
     }
 
 

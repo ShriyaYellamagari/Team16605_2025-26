@@ -25,7 +25,7 @@ public class Constants {
             .drivePIDFCoefficients(new FilteredPIDFCoefficients(0.03,0,0.00005,0.6,0.02))
             .centripetalScaling(0.00041)
             //.turnHeadingErrorThreshold(Math.toRadians(10.0))
-            .holdPointHeadingScaling(1.0)
+            //.holdPointHeadingScaling(1.0)
             ;
 
     /*
