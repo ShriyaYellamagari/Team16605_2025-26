@@ -22,6 +22,7 @@ import android.util.Log
 import dev.nextftc.core.commands.groups.SequentialGroup
 import dev.nextftc.core.commands.utility.InstantCommand
 import dev.nextftc.core.commands.utility.LambdaCommand
+import dev.nextftc.extensions.pedro.PedroComponent
 
 
 @Configurable
@@ -32,7 +33,7 @@ object Shooter : Subsystem {
 
     val followerMotor = MotorEx("motor2").brakeMode().reversed()
 
-    val shooter = VoltageCompensatingMotor(MotorGroup(leadMotor, followerMotor))
+    val shooter = VoltageCompensatingMotor(MotorGroup(leadMotor, followerMotor), PedroComponent.follower.drivetrain::getVoltage)
 
 
     val gear = 1.0 //3.61 * 5.23
