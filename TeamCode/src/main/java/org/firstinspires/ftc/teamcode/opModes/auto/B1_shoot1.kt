@@ -28,7 +28,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Shooter.shooterRPM
 
 
 @Autonomous(name = "B1_shoot1")
-class B1_shoot1 : NextFTCOpMode() {
+open class B1_shoot1 : NextFTCOpMode() {
 
     init {
         addComponents(
@@ -39,14 +39,16 @@ class B1_shoot1 : NextFTCOpMode() {
     }
     // lemme add graphing for the shooter rpm
 
-    private lateinit var follower: Follower
-    private lateinit var elapsedtime: ElapsedTime
+    lateinit var follower: Follower
+    lateinit var elapsedtime: ElapsedTime
 
 
     // -------------------- INITIALIZING POSES --------------------
-    private val startPose = Poses.B1_start
-    private val shootPose = Poses.B1_shoot
-    private val endPose = Poses.B1_end
+    open val startPose = Poses.B1_start
+    open val shootPose = Poses.B1_shoot
+
+    open val goalPos = Poses.blueGOAL
+    open val endPose = Poses.B1_end
 
     // -------------------- PATH INITIALIZING --------------------
     private lateinit var shootPreload: PathChain
@@ -57,13 +59,13 @@ class B1_shoot1 : NextFTCOpMode() {
 
         shootPreload = follower.pathBuilder()
             .addPath(BezierLine(startPose,shootPose))
-            .setLinearHeadingInterpolation(startPose.heading,shootPose.heading)
+            .setLinearHeadingInterpolation(startPose.heading, Poses.getAngle(shootPose, goalPos))
             //.setLinearHeadingInterpolation(startPose.heading, Poses.getAngleBlue(shootPose))
             .build()
 
         leave = follower.pathBuilder()
             .addPath(BezierLine(shootPose, endPose))
-            .setLinearHeadingInterpolation(shootPose.heading,endPose.heading)
+            .setLinearHeadingInterpolation(Poses.getAngle(shootPose, goalPos),endPose.heading)
             .build()
     }
 
@@ -73,7 +75,7 @@ class B1_shoot1 : NextFTCOpMode() {
         get() = SequentialGroup(
             FollowPath(shootPreload),
             //TurnTo(Poses.getAngleBlue(Poses.B1_shoot)), // Turns to goal
-            Commands.shootSequenceAuto(shooterRPM),
+            Commands.shootSequence(shootPose.distanceFrom(goalPos)),
             FollowPath(leave)
             )
 
