@@ -42,15 +42,11 @@ open class B1_shoot1 : NextFTCOpMode() {
     lateinit var follower: Follower
     lateinit var elapsedtime: ElapsedTime
 
-
-    // -------------------- INITIALIZING POSES --------------------
     open val startPose = Poses.B1_start
     open val shootPose = Poses.B1_shoot
-
     open val goalPos = Poses.blueGOAL
     open val endPose = Poses.B1_end
 
-    // -------------------- PATH INITIALIZING --------------------
     private lateinit var shootPreload: PathChain
     private lateinit var leave: PathChain
     val joinedTelemetry = JoinedTelemetry(PanelsTelemetry.ftcTelemetry, super.telemetry,
@@ -69,7 +65,6 @@ open class B1_shoot1 : NextFTCOpMode() {
             .build()
     }
 
-    // --------------------------------------------------------
 
     val autonomousRoutine: Command
         get() = SequentialGroup(
@@ -79,7 +74,6 @@ open class B1_shoot1 : NextFTCOpMode() {
             FollowPath(leave)
             )
 
-    // -------------------- INIT AND LOOP METHODS ------------------
 
     override fun onInit() {
         follower = PedroComponent.follower

@@ -31,6 +31,8 @@ import org.firstinspires.ftc.teamcode.subsystems.Shooter.shooterRPM
 @Autonomous(name = "R1_shoot1")
 open class R1_shoot1 : B1_shoot1() {
     override val startPose = Poses.B1_start.mirror()
-    override val startPose = Poses.B1_start.mirror()
+    override val shootPose = Poses.B1_start.mirror()
+    override val endPose = Poses.B1_end.mirror()
+    override val goalPos = Poses.redGOAL
 
 }
