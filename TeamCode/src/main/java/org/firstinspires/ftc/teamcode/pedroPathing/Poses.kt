@@ -40,10 +40,9 @@ object Poses {
     val B2_shoot = Pose(61.0, 83.0, Math.toRadians(135.0))
     val B2_tape1 = Pose(45.0, 84.0, Math.toRadians(0.0))
     val B2_pickup1 = Pose(24.0, 84.0, Math.toRadians(0.0))
-    val B2_tape2 = Pose(45.0, 60.0, Math.toRadians(180.0))
-    val B2_pickup2 = Pose(22.0, 60.0, Math.toRadians(180.0))
+    val B2_tape2 = Pose(45.0, 60.0, Math.toRadians(0.0))
+    val B2_pickup2 = Pose(24.0, 60.0, Math.toRadians(0.0))
     val B2_end = Pose(18.0, 103.0, Math.toRadians(90.0))
-
     val blueGOAL = Pose(14.0, 133.0) //y=127 before
     val redGOAL = Pose(130.0, 133.0) //y=127 before
     fun getAngle(currentPose: Pose, goalPose: Pose): Double {
