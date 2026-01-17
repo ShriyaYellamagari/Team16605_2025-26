@@ -20,7 +20,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Shooter
 
 
 @Autonomous(name = "B1_leave")
-class B1_leave : NextFTCOpMode() {
+open class B1_leave : NextFTCOpMode() {
 
     init {
         addComponents(
@@ -30,11 +30,13 @@ class B1_leave : NextFTCOpMode() {
         )
     }
 
-    private lateinit var follower: Follower
+    lateinit var follower: Follower
 
     // -------------------- INITIALIZING POSES --------------------
-    private val startPose = Poses.B1_startEdge
-    private val endPose = Poses.B1_endEdge
+    open val startPose = Poses.B1_startEdge
+
+
+    open val endPose = Poses.B1_endEdge
 
     // -------------------- PATH INITIALIZING --------------------
     private lateinit var leave: PathChain

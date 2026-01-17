@@ -36,18 +36,6 @@ object Commands {
         )
 
 
-    fun shootSequenceOffAuto() =
-        ParallelGroup(
-            InstantCommand({ Shooter.controller.goal= KineticState(velocity=0.0)}),
-            Intake.intakeStop
-        )
-
-    fun shootSequenceAuto(vel: Double, time: Double = 4.0) = // for use in auto
-        SequentialGroup(
-            shootSequenceOn(vel),
-            Delay(time), // How long to shoot for
-            shootSequenceOffAuto()
-        )
 
     /*fun autoTurn(heading: () -> Double) = // for use in auto
         SequentialGroup(
