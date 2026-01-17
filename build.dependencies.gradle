@@ -20,7 +20,7 @@ dependencies {
     implementation 'com.github.anjosyula.PedroPathing:ftc:v0.0.1'
     //implementation 'com.github.anjosyula.PedroPathing:ftc:5d6e9ede3a'
     implementation 'com.pedropathing:telemetry:1.0.0'
-    //implementation 'com.bylazar:fullpanels:1.0.9'
+    implementation 'com.bylazar:fullpanels:1.0.9'
     implementation 'dev.nextftc:bindings:1.0.1'
 }
 

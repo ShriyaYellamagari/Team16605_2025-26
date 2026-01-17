@@ -24,7 +24,9 @@ object Intake : Subsystem {
     val intakeHalfOnTeleOp = SetPower(intake, reversePower).requires(this)
 
     val intakeReverse = SetPower(intake, -intakePower).requires(this)
-    val intakeHalfReverse = SetPower(intake, -reversePower).requires(this)
+    val intakeHalfReverse = SetPower(intake, -intakeHalf).requires(this)
+
+   // val intakeHalfReverse = SetPower(intake, -reversePower).requires(this)
 
     val intakeStop = SetPower(intake, 0.0).requires(this)
 }
