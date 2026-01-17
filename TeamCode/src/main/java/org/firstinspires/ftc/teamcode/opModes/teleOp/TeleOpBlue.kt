@@ -68,8 +68,7 @@ open class TeleOpBlue : NextFTCOpMode() {
             BulkReadComponent,
             BindingsComponent
         )
-        panelsField.setOffsets(PanelsField.presets.PEDRO_PATHING)
-        panelsField.update()
+
     }
 
     var loop = 0
@@ -156,6 +155,7 @@ open class TeleOpBlue : NextFTCOpMode() {
     }
 
     override fun onInit() {
+        panelsField.setOffsets(PanelsField.presets.PEDRO_PATHING)
         follower = PedroComponent.follower
         follower.pose = Poses.B1_startEdge
         Shooter.controller.goal = KineticState(velocity = 0.0)
@@ -185,6 +185,10 @@ open class TeleOpBlue : NextFTCOpMode() {
         joinedTelemetry.addData("Target", Shooter.controller.goal.velocity)
         joinedTelemetry.update()
 
+        panelsField.setStyle(
+            Style(
+                "", "#3F51B5", 0.75
+            ))
         panelsField.moveCursor(follower.pose.x, follower.pose.y)
         panelsField.circle(10.0)
 
@@ -195,10 +199,7 @@ open class TeleOpBlue : NextFTCOpMode() {
         val x2 = follower.pose.x + v.xComponent
         val y2 = follower.pose.y + v.yComponent
 
-        panelsField.setStyle(
-            Style(
-                "", "#3F51B5", 0.75
-            ))
+
         panelsField.moveCursor(x1, y1)
         panelsField.line(x2, y2)
 

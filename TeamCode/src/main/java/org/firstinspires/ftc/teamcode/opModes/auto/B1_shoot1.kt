@@ -24,8 +24,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Commands
 import org.firstinspires.ftc.teamcode.subsystems.Intake
 import org.firstinspires.ftc.teamcode.subsystems.Shooter
 import org.firstinspires.ftc.teamcode.subsystems.Shooter.gear
-import org.firstinspires.ftc.teamcode.subsystems.Shooter.shooterRPM_far
-import org.firstinspires.ftc.teamcode.subsystems.Shooter.shooterRPM_farauto
+import org.firstinspires.ftc.teamcode.subsystems.Shooter.shooterRPM
 
 
 @Autonomous(name = "B1_shoot1")
@@ -74,7 +73,7 @@ class B1_shoot1 : NextFTCOpMode() {
         get() = SequentialGroup(
             FollowPath(shootPreload),
             //TurnTo(Poses.getAngleBlue(Poses.B1_shoot)), // Turns to goal
-            Commands.shootSequenceAuto(shooterRPM_farauto),
+            Commands.shootSequenceAuto(shooterRPM),
             FollowPath(leave)
             )
 
