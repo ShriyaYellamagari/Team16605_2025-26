@@ -86,6 +86,9 @@ object Shooter : Subsystem {
         82.23625623844467 to 2101.0,
         84.59205558477981 to 2101.0,
         86.55309302558764 to 2101.0,
+        87.41389972151055 to 2100.0,
+        89.4471689073802 to 2100.0,
+        91.87699843568026 to 2100.0,
     )
 
     val interp = SplineInterpolator()
@@ -100,7 +103,7 @@ object Shooter : Subsystem {
 
     fun shootDist(targetDist: Double) =  RunToVelocity(controller,
 
-        /*if(vel.isValidPoint(targetDist)) {
+        if(vel.isValidPoint(targetDist)) {
             vel.value(targetDist)
         }
         else if(targetDist<=dist.keys.elementAt(0)){
@@ -108,9 +111,9 @@ object Shooter : Subsystem {
         }
         else{
             2400.0
-        }*/
+        }
 
-        shooterRPM
+        //shooterRPM
 
         , 30.0)
 
