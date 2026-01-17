@@ -21,8 +21,9 @@ import org.firstinspires.ftc.teamcode.subsystems.Shooter
 import kotlin.math.PI
 
 
-@Autonomous(name = "R1_leave")
-open class R2_leave : B1_leave() {
-    override val startPose = Poses.B2_start.mirror()
+@Autonomous(name = "R2_leave")
+class R2_leave : B2_leave() {
+
+    override val startPose = Poses.B2_startEdge.mirror()
     override val endPose = Poses.B2_end.mirror()
 }

@@ -23,6 +23,6 @@ import kotlin.math.PI
 
 @Autonomous(name = "B2_leave")
 open class B2_leave : B1_leave() {
-    override val startPose = Poses.B2_start
+    override val startPose = Poses.B2_startEdge
     override val endPose = Poses.B2_end
 }

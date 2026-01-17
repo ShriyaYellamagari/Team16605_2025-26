@@ -22,7 +22,7 @@ import kotlin.math.PI
 
 
 @Autonomous(name = "R1_leave")
-open class R1_leave : B1_leave() {
-    override val startPose = Poses.B1_start.mirror()
+class R1_leave : B1_leave() {
+    override val startPose = Poses.B1_startEdge.mirror()
     override val endPose = Poses.B1_endEdge.mirror()
 }

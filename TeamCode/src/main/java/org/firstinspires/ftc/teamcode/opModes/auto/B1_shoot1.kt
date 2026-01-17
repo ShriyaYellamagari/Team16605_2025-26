@@ -37,7 +37,6 @@ open class B1_shoot1 : NextFTCOpMode() {
             BulkReadComponent
         )
     }
-    // lemme add graphing for the shooter rpm
 
     lateinit var follower: Follower
     lateinit var elapsedtime: ElapsedTime
@@ -56,7 +55,6 @@ open class B1_shoot1 : NextFTCOpMode() {
         shootPreload = follower.pathBuilder()
             .addPath(BezierLine(startPose,shootPose))
             .setLinearHeadingInterpolation(startPose.heading, Poses.getAngle(shootPose, goalPos))
-            //.setLinearHeadingInterpolation(startPose.heading, Poses.getAngleBlue(shootPose))
             .build()
 
         leave = follower.pathBuilder()
@@ -66,13 +64,6 @@ open class B1_shoot1 : NextFTCOpMode() {
     }
 
 
-    val autonomousRoutine: Command
-        get() = SequentialGroup(
-            FollowPath(shootPreload),
-            //TurnTo(Poses.getAngleBlue(Poses.B1_shoot)), // Turns to goal
-            Commands.shootSequence(shootPose.distanceFrom(goalPos)),
-            FollowPath(leave)
-            )
 
 
     override fun onInit() {
@@ -87,7 +78,11 @@ open class B1_shoot1 : NextFTCOpMode() {
     }
 
     override fun onStartButtonPressed() {
-        autonomousRoutine()
+        SequentialGroup(
+            FollowPath(shootPreload),
+            Commands.shootSequence(shootPose.distanceFrom(goalPos)),
+            FollowPath(leave)
+        ).schedule()
     }
 
     override fun onUpdate() {
@@ -105,5 +100,11 @@ open class B1_shoot1 : NextFTCOpMode() {
 
         telemetry.update()
     }
+
+    override fun onStop() {
+        super.onStop()
+        Poses.autoEnd=follower.pose
+    }
+
 
 }

@@ -157,7 +157,7 @@ open class TeleOpBlue : NextFTCOpMode() {
     override fun onInit() {
         panelsField.setOffsets(PanelsField.presets.PEDRO_PATHING)
         follower = PedroComponent.follower
-        follower.pose = Poses.B1_startEdge
+        follower.pose = Poses.autoEnd
         Shooter.controller.goal = KineticState(velocity = 0.0)
         elapsedtime = ElapsedTime()
         elapsedtime.reset()

@@ -67,4 +67,10 @@ open class B1_leave : NextFTCOpMode() {
         telemetry.update()
    }
 
+
+    override fun onStop() {
+        super.onStop()
+        Poses.autoEnd=follower.pose
+    }
+
 }
