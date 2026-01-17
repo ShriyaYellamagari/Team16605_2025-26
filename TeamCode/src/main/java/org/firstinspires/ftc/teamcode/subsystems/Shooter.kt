@@ -19,6 +19,8 @@ import org.apache.commons.math3.analysis.interpolation.SplineInterpolator
 import org.firstinspires.ftc.teamcode.subsystems.Shooter.kVGuess
 import kotlin.math.abs
 import android.util.Log
+import dev.nextftc.core.commands.groups.SequentialGroup
+import dev.nextftc.core.commands.utility.InstantCommand
 import dev.nextftc.core.commands.utility.LambdaCommand
 
 
@@ -38,10 +40,8 @@ object Shooter : Subsystem {
     val rpm = 5960.0
     val kVGuess = (12/nom)*(1/(rpm/gear)) // v*min/rot
 
-    var shooterRPM_far = 2500.0
+    var shooterRPM = 2500.0
 
-    var shooterRPM_farauto = 2250.0
-    var shooterRPM_close = 2105.0
 
     @JvmField
     var PID = PIDCoefficients(0.0025) // TODO: Make it oscillate around the target vel
@@ -67,30 +67,49 @@ object Shooter : Subsystem {
         /*controller = controlSystem {
             velPid(PID).basicFF(FeedForward)
         }*/
+
         Log.d("Shooter Goal", controller.goal.velocity.toString())
         Log.d("Shooter Vel", (shooter.velocity*60.0/(28.0*gear)).toString())
     }
 
-
+//cant do a distance of 49.48656197076203
     //TODO: dist (in) to vel (rpm)
     val dist = mapOf(
-        0.0 to 0.0,
-        1.0 to 1.0
+        //close triangle
+        55.51166746358164 to 2120.0,
+        55.41401712241588 to 2120.0,
+        57.341905446012404 to 2120.0,
+        57.35398428964198 to 2121.0,
+        59.797773953381416 to 2123.0,
+        59.59258018713158 to 2123.0,
+        61.7740110464184 to 2124.0,
+        63.612405303125826 to 2124.0,
+        63.621340951130215 to 2124.0,
+        66.27877734919471 to 2124.0,
+        66.43491717070643 to 2124.0,
+        66.54665727471027 to 2124.0,
+        66.50644644160147 to 2124.0,
+        68.27821828335122 to 2108.0,
+        75.52631470565512 to 2110.0,
+        73.66955975105805 to 2110.0,
+
+        //far triangle
+        //124.57637320045204 to
     )
+
     val interp = SplineInterpolator()
 
 
-/*
     val vel = interp.interpolate(
         dist.keys.toDoubleArray(),
         dist.values.toDoubleArray()
     )
 
-    val shootDist = {targetDist: Double -> RunToVelocity(controller, vel.value(targetDist), 5.0) }
 
 
+    fun shootDist(targetDist: Double) = SequentialGroup(InstantCommand{vel.polynomials.forEach {Log.d("Equation",  it.toString())  }},
+        RunToVelocity(controller, vel.value(targetDist), 30.0) )
 
- */
 
 //    Shooter.shootDist(30.0)
 //    // Or dynamically calculate distance and shoot
