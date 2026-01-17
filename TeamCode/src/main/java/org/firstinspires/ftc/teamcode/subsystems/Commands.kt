@@ -16,9 +16,9 @@ import org.firstinspires.ftc.teamcode.pedroPathing.Poses
 import org.firstinspires.ftc.teamcode.subsystems.Shooter.shootDist
 
 object Commands {
-    fun shootSequenceOn(vel: Double) = // for use in teleop
+    fun shootSequenceOn(dist: Double) = // for use in teleop
         SequentialGroup(
-            ParallelDeadlineGroup(Delay(2.0),RunToVelocity(Shooter.controller, vel, tolerance = KineticState(velocity = 30.0))),
+            ParallelDeadlineGroup(Delay(2.0), shootDist(dist)),
             Intake.intakeHalfOn
     )
 
@@ -28,19 +28,13 @@ object Commands {
             Intake.intakeStop
             )
 
-    fun shootSequence(vel: Double, time: Double = 4.0) = // for use in teleop
+    fun shootSequence(dist: Double, time: Double = 4.0) = // for use in teleop
         SequentialGroup(
-            shootSequenceOn(vel),
+            shootSequenceOn(dist),
             Delay(time), // How long to shoot for
             shootSequenceOff()
         )
 
-    fun shootSequenceDist(dist: Double, time: Double = 4.0) =
-        SequentialGroup(
-            shootDist(dist),
-            Delay(time), // How long to shoot for
-            shootSequenceOff()
-        )
 
     fun shootSequenceOffAuto() =
         ParallelGroup(

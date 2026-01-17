@@ -75,7 +75,7 @@ open class TeleOpBlue : NextFTCOpMode() {
         driverControlled()
 
         gamepad1x
-            .whenBecomesTrue{Commands.shootSequenceDist(follower.pose.distanceFrom(goalPos)).schedule() }
+            .whenBecomesTrue{Commands.shootSequence(follower.pose.distanceFrom(goalPos)).schedule() }
         
 
         //------ SHOOTER - TRIGGERS (CLOSE) ------
@@ -155,13 +155,14 @@ open class TeleOpBlue : NextFTCOpMode() {
         joinedTelemetry.addLine()
 
         //joinedTelemetry.addData("rpm goal", Shooter.controller.goal)
-        //joinedTelemetry.addData("Loop Times", elapsedtime.milliseconds())
+        joinedTelemetry.addData("Loop Times", elapsedtime.milliseconds())
 
         joinedTelemetry.addData("x", follower.pose.x)
         joinedTelemetry.addData("y", follower.pose.y)
         joinedTelemetry.addData("heading", follower.pose.heading)
         joinedTelemetry.addData("distance", follower.pose.distanceFrom(goalPos))
         Log.d("Distance", follower.pose.distanceFrom(goalPos).toString())
+        Log.d("Loop Time", elapsedtime.milliseconds().toString())
         joinedTelemetry.addLine()
         elapsedtime.reset()
 

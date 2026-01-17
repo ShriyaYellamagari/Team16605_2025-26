@@ -76,22 +76,22 @@ object Shooter : Subsystem {
     //TODO: dist (in) to vel (rpm)
     val dist = mapOf(
         //close triangle
-        55.51166746358164 to 2120.0,
         55.41401712241588 to 2120.0,
-        57.341905446012404 to 2120.0,
+        55.51166746358164 to 2120.0,
+       // 57.341905446012404 to 2120.0,
         57.35398428964198 to 2121.0,
+       // 59.59258018713158 to 2123.0,
         59.797773953381416 to 2123.0,
-        59.59258018713158 to 2123.0,
         61.7740110464184 to 2124.0,
-        63.612405303125826 to 2124.0,
+        //63.612405303125826 to 2124.0,
         63.621340951130215 to 2124.0,
         66.27877734919471 to 2124.0,
         66.43491717070643 to 2124.0,
+        //66.50644644160147 to 2124.0,
         66.54665727471027 to 2124.0,
-        66.50644644160147 to 2124.0,
         68.27821828335122 to 2108.0,
-        75.52631470565512 to 2110.0,
         73.66955975105805 to 2110.0,
+        75.52631470565512 to 2110.0,
 
         //far triangle
         //124.57637320045204 to
@@ -107,8 +107,20 @@ object Shooter : Subsystem {
 
 
 
-    fun shootDist(targetDist: Double) = SequentialGroup(InstantCommand{vel.polynomials.forEach {Log.d("Equation",  it.toString())  }},
-        RunToVelocity(controller, vel.value(targetDist), 30.0) )
+    fun shootDist(targetDist: Double) =  RunToVelocity(controller,
+
+        /*if(vel.isValidPoint(targetDist)) {
+            vel.value(targetDist)
+        }
+        else if(targetDist<=dist.keys.elementAt(0)){
+            1900.0
+        }
+        else{
+            2400.0
+        }*/
+        shooterRPM
+
+        , 30.0)
 
 
 //    Shooter.shootDist(30.0)

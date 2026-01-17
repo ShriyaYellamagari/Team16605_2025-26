@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.opModes.teleOp
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp
 import org.firstinspires.ftc.teamcode.pedroPathing.Poses
 
-@TeleOp(name = "TeleOpBlue")
+@TeleOp(name = "TeleOpRed")
 class TeleOpRed : TeleOpBlue() {
     override val goalPos = Poses.redGOAL
 }
