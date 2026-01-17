@@ -45,19 +45,17 @@ open class B1_leave : NextFTCOpMode() {
     }
 
 
-    val autonomousRoutine = SequentialGroup(
-            FollowPath(leave)
-        )
-
-
     override fun onInit() {
         follower = PedroComponent.follower
         follower.setStartingPose(startPose)
         buildPaths()
     }
 
+
     override fun onStartButtonPressed() {
-        autonomousRoutine()
+        SequentialGroup(
+            FollowPath(leave)
+        ).schedule()
     }
 
 
