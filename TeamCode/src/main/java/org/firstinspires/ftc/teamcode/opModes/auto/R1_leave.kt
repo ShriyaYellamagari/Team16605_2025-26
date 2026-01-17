@@ -25,5 +25,4 @@ import kotlin.math.PI
 open class R1_leave : B1_leave() {
     override val startPose = Poses.B1_start.mirror()
     override val endPose = Poses.B1_endEdge.mirror()
-
 }

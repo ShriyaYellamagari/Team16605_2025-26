@@ -30,15 +30,11 @@ open class B1_leave : NextFTCOpMode() {
         )
     }
 
-    lateinit var follower: Follower
-
-    // -------------------- INITIALIZING POSES --------------------
     open val startPose = Poses.B1_startEdge
-
-
     open val endPose = Poses.B1_endEdge
 
-    // -------------------- PATH INITIALIZING --------------------
+    lateinit var follower: Follower
+
     private lateinit var leave: PathChain
 
     fun buildPaths() {
@@ -48,14 +44,11 @@ open class B1_leave : NextFTCOpMode() {
             .build()
     }
 
-    // --------------------------------------------------------
 
-    val autonomousRoutine: Command
-        get() = SequentialGroup(
+    val autonomousRoutine = SequentialGroup(
             FollowPath(leave)
         )
 
-    // -------------------- INIT AND LOOP METHODS --------------------
 
     override fun onInit() {
         follower = PedroComponent.follower

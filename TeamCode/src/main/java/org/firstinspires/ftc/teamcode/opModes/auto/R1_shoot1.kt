@@ -6,6 +6,7 @@ import com.bylazar.telemetry.JoinedTelemetry
 import com.bylazar.telemetry.PanelsTelemetry
 import com.pedropathing.follower.Follower
 import com.pedropathing.geometry.BezierLine
+import com.pedropathing.geometry.Pose
 import com.pedropathing.paths.PathChain
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous
 import com.qualcomm.robotcore.util.ElapsedTime
@@ -28,7 +29,8 @@ import org.firstinspires.ftc.teamcode.subsystems.Shooter.shooterRPM
 
 
 @Autonomous(name = "R1_shoot1")
-open class R1_shoot1 : NextFTCOpMode() {
-    //override val startP
+open class R1_shoot1 : B1_shoot1() {
+    override val startPose = Poses.B1_start.mirror()
+    override val startPose = Poses.B1_start.mirror()
 
 }
