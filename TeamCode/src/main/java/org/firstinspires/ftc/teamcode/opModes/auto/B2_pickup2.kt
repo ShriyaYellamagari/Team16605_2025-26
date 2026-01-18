@@ -98,7 +98,7 @@ open class B2_pickup2 : NextFTCOpMode() {
 
         shootPickup2 = follower.pathBuilder()
             .addPath(BezierLine(pickup2Pose,shootPose))
-            .setLinearHeadingInterpolation(pickup1Pose.heading, Poses.getAngle(shootPose, goalPos))
+            .setLinearHeadingInterpolation(pickup2Pose.heading, Poses.getAngle(shootPose, goalPos))
             .build()
 
         leave = follower.pathBuilder()
