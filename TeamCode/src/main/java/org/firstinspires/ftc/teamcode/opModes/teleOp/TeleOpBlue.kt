@@ -4,6 +4,7 @@ import android.util.Log
 import com.bylazar.configurables.annotations.Configurable
 import com.bylazar.field.PanelsField
 import com.bylazar.field.Style
+import ShooterTuner.Companion.targetVel
 import com.bylazar.telemetry.JoinedTelemetry
 import com.bylazar.telemetry.PanelsTelemetry
 import com.pedropathing.follower.Follower
@@ -23,6 +24,7 @@ import dev.nextftc.ftc.Gamepads
 import dev.nextftc.ftc.NextFTCOpMode
 import dev.nextftc.ftc.components.BulkReadComponent
 import org.firstinspires.ftc.teamcode.pedroPathing.Constants
+import gay.zharel.fateweaver.flight.FlightRecorder
 import org.firstinspires.ftc.teamcode.pedroPathing.Poses
 import org.firstinspires.ftc.teamcode.subsystems.Commands
 import org.firstinspires.ftc.teamcode.subsystems.Intake
@@ -30,6 +32,8 @@ import org.firstinspires.ftc.teamcode.subsystems.Intake.intake
 import org.firstinspires.ftc.teamcode.subsystems.Shooter
 import org.firstinspires.ftc.teamcode.subsystems.Shooter.gear
 import org.firstinspires.ftc.teamcode.subsystems.Shooter.shooterRPM
+//import org.firstinspires.ftc.teamcode.subsystems.Shooter.shooterRPM_close
+//import org.firstinspires.ftc.teamcode.subsystems.Shooter.shooterRPM_far
 
 @TeleOp(name = "TeleOpBlue")
 @Configurable
@@ -39,7 +43,7 @@ open class TeleOpBlue : NextFTCOpMode() {
 
     val joinedTelemetry = JoinedTelemetry(
         PanelsTelemetry.ftcTelemetry, super.telemetry,
-        //FlightRecorder
+        FlightRecorder
     )
 
     private lateinit var elapsedtime: ElapsedTime
@@ -68,11 +72,9 @@ open class TeleOpBlue : NextFTCOpMode() {
             BulkReadComponent,
             BindingsComponent
         )
-
     }
 
     var loop = 0
-
 
     override fun onStartButtonPressed() {
         /*if(loop==0){
@@ -88,17 +90,17 @@ open class TeleOpBlue : NextFTCOpMode() {
         )
         driverControlled()
 
-        gamepad1x
-            .whenBecomesTrue{Commands.shootSequence(follower.pose.distanceFrom(goalPos)).schedule() }
-        
+        //gamepad1x
+        //    .whenBecomesTrue{Commands.shootSequence(follower.pose.distanceFrom(goalPos)).schedule() }
+
 
         //------ SHOOTER - TRIGGERS (CLOSE) ------
         gamepad1_rightTrigger whenBecomesTrue {
-            shooterRPM += 10.0
+            shooterRPM += 2.5
             Shooter.controller.goal = KineticState(velocity = shooterRPM)
         }
         gamepad1_leftTrigger whenBecomesTrue {
-            shooterRPM -= 10.0
+            shooterRPM -= 2.5
             Shooter.controller.goal = KineticState(velocity = shooterRPM)
         }
 
@@ -116,48 +118,47 @@ open class TeleOpBlue : NextFTCOpMode() {
             .whenBecomesFalse { Intake.intakeStop() }
 
         gamepad1a
-            .whenBecomesTrue { Intake.intakeHalfOnTeleOp() }
+            .whenBecomesTrue { Intake.intakeHalfOn() }
             .whenBecomesFalse { Intake.intakeStop() }
 
         gamepad1y
             .whenBecomesTrue { Intake.intakeReverse() }
             .whenBecomesFalse { Intake.intakeStop() }
 
-
         gamepad1start
             .toggleOnBecomesTrue()
-            .whenBecomesTrue{
-                TurnTo(Poses.getAngle(follower.pose, goalPos).rad).schedule()
-            }
+            //.whenBecomesTrue{
+            //    TurnTo(Poses.getAngle(follower.pose, goalPos).rad).schedule()
+            //}
             .whenBecomesFalse{
                 follower.breakFollowing()
                 follower.startTeleopDrive(true)
             }
 
 
-/*
-        // Shoot from 30 inches away
-        Shooter.shootDist(30.0)
+        /*
+                // Shoot from 30 inches away
+                Shooter.shootDist(30.0)
 
-        // Or dynamically calculate distance and shoot
-        val distanceToTarget = calculateDistance() // your distance sensor/vision
-        Shooter.shootDist(distanceToTarget)
- */
+                // Or dynamically calculate distance and shoot
+                val distanceToTarget = calculateDistance() // your distance sensor/vision
+                Shooter.shootDist(distanceToTarget)
+         */
 
 
         //------ INTAKE - DPAD U+D (changes power) ------
         Gamepads.gamepad1.dpadUp whenBecomesTrue {
-            intake.power = (intake.power + 0.1).coerceAtMost(1.0)
+            intake.power = (intake.power + 0.05).coerceAtMost(1.0)
         }
         Gamepads.gamepad1.dpadDown whenBecomesTrue {
-            intake.power = (intake.power - 0.1).coerceAtLeast(0.0)
+            intake.power = (intake.power - 0.05).coerceAtLeast(0.0)
         }
     }
 
     override fun onInit() {
         panelsField.setOffsets(PanelsField.presets.PEDRO_PATHING)
         follower = PedroComponent.follower
-        follower.pose = Poses.autoEnd
+        //follower.pose = Poses.autoEnd
         Shooter.controller.goal = KineticState(velocity = 0.0)
         elapsedtime = ElapsedTime()
         elapsedtime.reset()
@@ -165,8 +166,11 @@ open class TeleOpBlue : NextFTCOpMode() {
 
     override fun onUpdate() {
         BindingManager.update()
+        joinedTelemetry.addData("Q3", "")
         joinedTelemetry.addData("Intake Power", intake.power)
         joinedTelemetry.addData("shooterRPM", shooterRPM)
+        //telemetry.addData("shooterRPM_far", shooterRPM_far)
+        //telemetry.addData("shooterRPM close", shooterRPM_close)
         joinedTelemetry.addLine()
 
         stats.add(elapsedtime.milliseconds())

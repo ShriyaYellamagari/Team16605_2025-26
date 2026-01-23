@@ -32,7 +32,7 @@ object Shooter : Subsystem {
     val rpm = 5960.0
     val kVGuess = (12/nom)*(1/(rpm/gear)) // v*min/rot
 
-    var shooterRPM = 2500.0
+    var shooterRPM = 2100.0
 
 
     @JvmField
@@ -65,7 +65,7 @@ object Shooter : Subsystem {
         Log.d("Shooter Vel", (shooter.velocity*60.0/(28.0*gear)).toString())
     }
 
-//cant do a distance of 49.48656197076203
+    //cant do a distance of 49.48656197076203
     //TODO: dist (in) to vel (rpm)
     val dist = mapOf(
         //close triangle
@@ -110,7 +110,7 @@ object Shooter : Subsystem {
             0.0
         }
         else{
-            2400.0
+            2100.0
         }
 
         //shooterRPM
