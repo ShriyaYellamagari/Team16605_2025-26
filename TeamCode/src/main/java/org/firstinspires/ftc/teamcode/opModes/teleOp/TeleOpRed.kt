@@ -33,6 +33,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Shooter
 import org.firstinspires.ftc.teamcode.subsystems.Shooter.gear
 import org.firstinspires.ftc.teamcode.subsystems.Shooter.shooterRPM
 import org.firstinspires.ftc.teamcode.subsystems.Shooter.shooterRPM_close
+import org.firstinspires.ftc.teamcode.subsystems.Shooter.shooterRPM_far
 
 //import org.firstinspires.ftc.teamcode.subsystems.Shooter.shooterRPM_close
 //import org.firstinspires.ftc.teamcode.subsystems.Shooter.shooterRPM_far
@@ -62,7 +63,7 @@ open class TeleOpRed : NextFTCOpMode() {
     val gamepad1_rightTrigger = button { gamepad1.right_trigger > 0.5 }
     val gamepad1_leftTrigger = button { gamepad1.left_trigger < 0.5 }
 
-    open val goalPos = Poses.blueGOAL
+    open val goalPos = Poses.redGOAL
 
     val stats = MovingStatistics(100)
 
@@ -136,6 +137,11 @@ open class TeleOpRed : NextFTCOpMode() {
             .whenBecomesFalse { Intake.intakeStop() }
 
         gamepad1start
+            //.toggleOnBecomesTrue()
+            .whenBecomesTrue(Commands.shootSequenceTeleOp(shooterRPM_far) )
+
+        /*
+        gamepad1start
             .toggleOnBecomesTrue()
             //.whenBecomesTrue{
             //    TurnTo(Poses.getAngle(follower.pose, goalPos).rad).schedule()
@@ -144,7 +150,7 @@ open class TeleOpRed : NextFTCOpMode() {
                 follower.breakFollowing()
                 follower.startTeleopDrive(true)
             }
-
+        */
 
         /*
                 // Shoot from 30 inches away
@@ -176,7 +182,7 @@ open class TeleOpRed : NextFTCOpMode() {
 
     override fun onUpdate() {
         BindingManager.update()
-        joinedTelemetry.addData("Q3", "")
+        joinedTelemetry.addData("Q3-TeleOp-Red", "")
         joinedTelemetry.addData("Intake Power", intake.power)
         joinedTelemetry.addData("shooterRPM", shooterRPM)
         //telemetry.addData("shooterRPM_far", shooterRPM_far)

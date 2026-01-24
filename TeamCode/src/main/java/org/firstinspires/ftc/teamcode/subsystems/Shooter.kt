@@ -35,6 +35,8 @@ object Shooter : Subsystem {
     var shooterRPM = 2100.0
     var shooterRPM_close = 2000.0
 
+    var shooterRPM_far = 2250.0
+
     @JvmField
     var PID = PIDCoefficients(0.0025) // TODO: Make it oscillate around the target vel
     // Increase if recover after shooting is too slow. Decrease of overshoots the recovery.

@@ -18,9 +18,9 @@ object Poses {
 
     val B1_start = Pose(56.0, 8.6, Math.toRadians(90.0))
     val B1_shoot = Pose(56.0, 18.0, Math.toRadians(120.0))
-    val B1_tape1 = Pose(48.0, 36.0, Math.toRadians(0.0))
+    val B1_tape1 = Pose(50.0, 36.0, Math.toRadians(0.0))
     val B1_pickup1 = Pose(24.0, 36.0, Math.toRadians(0.0))
-    val B1_tape2 = Pose(48.0, 60.0, Math.toRadians(0.0))
+    val B1_tape2 = Pose(50.0, 60.0, Math.toRadians(0.0))
     val B1_pickup2 = Pose(24.0, 60.0, Math.toRadians(0.0))
     val B1_end = Pose(60.0, 30.0,Math.toRadians(90.0))
 
@@ -39,9 +39,9 @@ object Poses {
     val B2_start = Pose(18.2, 120.5, Math.toRadians(144.0))
 
     val B2_shoot = Pose(61.0, 83.0, Math.toRadians(135.0))
-    val B2_tape1 = Pose(48.0, 84.0, Math.toRadians(0.0))
+    val B2_tape1 = Pose(50.0, 84.0, Math.toRadians(0.0))
     val B2_pickup1 = Pose(24.0, 84.0, Math.toRadians(0.0))
-    val B2_tape2 = Pose(48.0, 60.0, Math.toRadians(0.0))
+    val B2_tape2 = Pose(50.0, 60.0, Math.toRadians(0.0))
     val B2_pickup2 = Pose(24.0, 60.0, Math.toRadians(0.0))
     val B2_end = Pose(61.0, 66.0, Math.toRadians(90.0))
     val blueGOAL = Pose(14.0, 133.0) //y=127 before
