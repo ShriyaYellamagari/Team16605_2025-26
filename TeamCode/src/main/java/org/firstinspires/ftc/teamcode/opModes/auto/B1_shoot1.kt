@@ -44,7 +44,7 @@ open class B1_shoot1 : NextFTCOpMode() {
     open val startPose = Poses.B1_start
     open val shootPose = Poses.B1_shoot
     open val goalPos = Poses.blueGOAL
-    open val endPose = Poses.B1_end
+    open val endPose =  Poses.B1_endEdge
 
     private lateinit var shootPreload: PathChain
     private lateinit var leave: PathChain
@@ -63,9 +63,6 @@ open class B1_shoot1 : NextFTCOpMode() {
             .build()
     }
 
-
-
-
     override fun onInit() {
         follower = PedroComponent.follower
         follower.setStartingPose(startPose)
@@ -80,7 +77,7 @@ open class B1_shoot1 : NextFTCOpMode() {
     override fun onStartButtonPressed() {
         SequentialGroup(
             FollowPath(shootPreload),
-            Commands.shootSequence(shootPose.distanceFrom(goalPos)),
+            Commands.shootSequenceMK(shootPose.distanceFrom(goalPos)),
             FollowPath(leave)
         ).schedule()
     }
@@ -96,8 +93,6 @@ open class B1_shoot1 : NextFTCOpMode() {
         joinedTelemetry.update()
         Log.d("Loop Times", elapsedtime.milliseconds().toString())
         elapsedtime.reset()
-
-
         telemetry.update()
     }
 

@@ -14,13 +14,25 @@ import dev.nextftc.extensions.pedro.TurnTo
 import dev.nextftc.hardware.controllable.RunToVelocity
 import org.firstinspires.ftc.teamcode.pedroPathing.Poses
 import org.firstinspires.ftc.teamcode.subsystems.Shooter.shootDist
+import org.firstinspires.ftc.teamcode.subsystems.Shooter.shootDistMK
 
 object Commands {
     fun shootSequenceOn(dist: Double) = // for use in teleop
         SequentialGroup(
             ParallelDeadlineGroup(Delay(2.0), shootDist(dist)),
-            Intake.intakeHalfOn
+            Intake.intakeOn
     )
+
+    fun shootSequenceOnMK(dist: Double) = // for use in teleop
+        SequentialGroup(
+            ParallelDeadlineGroup(Delay(2.0), shootDistMK(dist)),
+            Intake.intakeOn
+        )
+    fun shootSequenceOnTeleOp(vel: Double) = // for use in teleop
+        SequentialGroup(
+            ParallelDeadlineGroup(Delay(2.0),RunToVelocity(Shooter.controller, vel, tolerance = KineticState(velocity = 30.0))),
+            Intake.intakeOn // al
+        )
 
     fun shootSequenceOff() =
         ParallelGroup(
@@ -35,7 +47,19 @@ object Commands {
             shootSequenceOff()
         )
 
+    fun shootSequenceMK(dist: Double, time: Double = 4.0) = // for use in Auto far
+        SequentialGroup(
+            shootSequenceOnMK(dist),
+            Delay(time), // How long to shoot for
+            shootSequenceOff()
+        )
 
+    fun shootSequenceTeleOp(vel: Double, time: Double = 4.0) = // for use in auto
+        SequentialGroup(
+            shootSequenceOnTeleOp(vel),
+            Delay(time), // How long to shoot for
+            shootSequenceOff()
+        )
 
     /*fun autoTurn(heading: () -> Double) = // for use in auto
         SequentialGroup(

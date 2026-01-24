@@ -106,13 +106,13 @@ open class B1_pickup1 : NextFTCOpMode() {
     override fun onStartButtonPressed() {
         SequentialGroup(
             FollowPath(shootPreload),
-            Commands.shootSequence(shootPose.distanceFrom(goalPos)),
+            Commands.shootSequenceMK(shootPose.distanceFrom(goalPos)),
             FollowPath(tape1),
             Intake.intakeOn,
             FollowPath(pickup1, true, maxPower = 0.5),
             Intake.intakeStop,
             FollowPath(shootPickup1),
-            Commands.shootSequence(shootPose.distanceFrom(goalPos)),
+            Commands.shootSequenceMK(shootPose.distanceFrom(goalPos)),
             FollowPath(leave)
         ).schedule()
     }

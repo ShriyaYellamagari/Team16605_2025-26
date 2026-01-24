@@ -33,7 +33,7 @@ object Shooter : Subsystem {
     val kVGuess = (12/nom)*(1/(rpm/gear)) // v*min/rot
 
     var shooterRPM = 2100.0
-
+    var shooterRPM_close = 2000.0
 
     @JvmField
     var PID = PIDCoefficients(0.0025) // TODO: Make it oscillate around the target vel
@@ -117,9 +117,17 @@ object Shooter : Subsystem {
 
         , 30.0)
 
+    fun shootDistMK(targetDist: Double) =  RunToVelocity(controller,
 
-//    Shooter.shootDist(30.0)
-//    // Or dynamically calculate distance and shoot
-//    val distanceToTarget = calculateDistance() // your distance sensor/vision
-//    Shooter.shootDist(distanceToTarget)
+        if(vel.isValidPoint(targetDist)) {
+            vel.value(targetDist)
+        }
+        else if(targetDist<=dist.keys.elementAt(0)){
+            0.0
+        }
+        else{
+            2250.0
+        }
+        //shooterRPM
+        , 30.0)
 }

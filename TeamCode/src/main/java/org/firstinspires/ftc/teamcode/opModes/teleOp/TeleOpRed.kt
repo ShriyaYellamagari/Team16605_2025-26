@@ -32,6 +32,8 @@ import org.firstinspires.ftc.teamcode.subsystems.Intake.intake
 import org.firstinspires.ftc.teamcode.subsystems.Shooter
 import org.firstinspires.ftc.teamcode.subsystems.Shooter.gear
 import org.firstinspires.ftc.teamcode.subsystems.Shooter.shooterRPM
+import org.firstinspires.ftc.teamcode.subsystems.Shooter.shooterRPM_close
+
 //import org.firstinspires.ftc.teamcode.subsystems.Shooter.shooterRPM_close
 //import org.firstinspires.ftc.teamcode.subsystems.Shooter.shooterRPM_far
 
@@ -92,6 +94,14 @@ open class TeleOpRed : NextFTCOpMode() {
 
         //gamepad1x
         //    .whenBecomesTrue{Commands.shootSequence(follower.pose.distanceFrom(goalPos)).schedule() }
+        gamepad1x
+            //.toggleOnBecomesTrue()
+            .whenBecomesTrue(Commands.shootSequenceTeleOp(shooterRPM_close) )
+        // .whenBecomesFalse (Commands.shootSequenceOff())
+
+        gamepad1b
+            //.toggleOnBecomesTrue()
+            .whenBecomesTrue(Commands.shootSequenceTeleOp(shooterRPM) )
 
 
         //------ SHOOTER - TRIGGERS (CLOSE) ------
