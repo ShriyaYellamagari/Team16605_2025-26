@@ -35,6 +35,7 @@ object Poses {
     // -------------------------- BLUE - POSITION 2 ---------------------------
 
     val B2_startEdge = Pose(15.0, 111.5, Math.toRadians(90.0))
+    val B2_endEdge = Pose(16.0, 106.0, Math.toRadians(90.0))
 
     val B2_start = Pose(18.2, 120.5, Math.toRadians(144.0))
 
